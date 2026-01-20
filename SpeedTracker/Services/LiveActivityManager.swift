@@ -16,14 +16,13 @@ class LiveActivityManager: ObservableObject {
     private var currentActivity: Activity<SpeedTrackerWidgetsAttributes>?
     
     func startActivity(speed: Double, maxSpeed: Double, avgSpeed: Double, unit: SpeedUnit) {
-        guard ActivityAuthorizationInfo().areActivitiesEnabled else {
-            print("Live Activities are not enabled")
-            return
-        }
+        guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
         
-        // End any existing activity first
-        Task {
-            await endActivity()
+        // End any existing activities before starting new one
+        for activity in Activity<SpeedTrackerWidgetsAttributes>.activities {
+            Task {
+                await activity.end(nil, dismissalPolicy: .immediate)
+            }
         }
         
         let attributes = SpeedTrackerWidgetsAttributes(sessionStartTime: Date())
@@ -46,9 +45,8 @@ class LiveActivityManager: ObservableObject {
             currentActivity = activity
             activityID = activity.id
             isActivityActive = true
-            print("Started Live Activity: \(activity.id)")
         } catch {
-            print("Failed to start Live Activity: \(error)")
+            // Live Activity failed to start
         }
     }
     

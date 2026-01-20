@@ -78,10 +78,10 @@ class SpeedTrackingViewModel: ObservableObject {
     }
     
     // MARK: - Initialization
-    init(locationManager: LocationManager = LocationManager(),
-         liveActivityManager: LiveActivityManager = LiveActivityManager()) {
-        self.locationManager = locationManager
-        self.liveActivityManager = liveActivityManager
+    init(locationManager: LocationManager? = nil,
+         liveActivityManager: LiveActivityManager? = nil) {
+        self.locationManager = locationManager ?? LocationManager()
+        self.liveActivityManager = liveActivityManager ?? LiveActivityManager()
         
         setupBindings()
     }
