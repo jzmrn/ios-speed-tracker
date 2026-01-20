@@ -24,10 +24,6 @@ struct SpeedGraphView: View {
     
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Speed Over Time")
-                .font(.headline)
-                .foregroundStyle(.secondary)
-            
             if displayRecords.isEmpty {
                 // Empty state
                 ZStack {
@@ -142,7 +138,8 @@ struct SpeedGraphView: View {
                     timestamp: Date().addingTimeInterval(Double(i) * 2),
                     speedMps: Double.random(in: 10...30),
                     latitude: 0,
-                    longitude: 0
+                    longitude: 0,
+                    altitude: 100
                 )
             },
             unit: .kmh

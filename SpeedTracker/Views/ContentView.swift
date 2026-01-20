@@ -13,78 +13,70 @@ struct ContentView: View {
     
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(spacing: 24) {
-                    // Current Speed Display
-                    SpeedometerView(
-                        speed: viewModel.currentSpeedFormatted,
-                        unit: viewModel.speedUnit.rawValue,
-                        isTracking: viewModel.isTracking
-                    )
-                    .onTapGesture {
-                        viewModel.toggleSpeedUnit()
-                    }
-                    
-                    // Stats Cards
-                    HStack(spacing: 16) {
-                        StatsCardView(
-                            title: "Max Speed",
-                            value: viewModel.maxSpeedFormatted,
-                            unit: viewModel.speedUnit.rawValue,
-                            color: .red
+            GeometryReader { geometry in
+                ScrollView {
+                    VStack(spacing: 0) {
+                        // Current Speed Display - centered in available space
+                        SpeedometerView(
+                            speed: viewModel.currentSpeedFormatted,
+                            isTracking: viewModel.isTracking,
+                            sessionDuration: viewModel.sessionDurationFormatted
                         )
+                        .frame(minHeight: geometry.size.height - 280)
                         
-                        StatsCardView(
-                            title: "Avg Speed",
-                            value: viewModel.averageSpeedFormatted,
-                            unit: viewModel.speedUnit.rawValue,
-                            color: .orange
-                        )
-                    }
-                    .padding(.horizontal)
-                    
-                    // Speed Graph
-                    SpeedGraphView(
-                        records: viewModel.speedRecords,
-                        unit: viewModel.speedUnit
-                    )
-                    .padding(.horizontal)
-                    
-                    // Session Duration
-                    if viewModel.isTracking || viewModel.sessionDuration > 0 {
-                        Text("Session: \(viewModel.sessionDurationFormatted)")
-                            .font(.headline)
-                            .foregroundStyle(.secondary)
-                    }
-                    
-                    // Start/Stop Button
-                    TrackingButton(
-                        isTracking: viewModel.isTracking,
-                        action: viewModel.toggleTracking
-                    )
-                    .padding(.horizontal)
-                    
-                    // Permission Status
-                    if !viewModel.hasLocationPermission {
-                        PermissionView(
-                            status: viewModel.authorizationStatus,
-                            requestAction: viewModel.requestPermission
-                        )
-                        .padding(.horizontal)
-                    }
-                    
-                    // Error Message
-                    if let error = viewModel.errorMessage {
-                        Text(error)
-                            .font(.caption)
-                            .foregroundStyle(.red)
-                            .padding()
-                            .background(Color.red.opacity(0.1))
-                            .cornerRadius(8)
+                        // Bottom section
+                        VStack(spacing: 16) {
+                            // Permission Status
+                            if !viewModel.hasLocationPermission {
+                                PermissionView(
+                                    status: viewModel.authorizationStatus,
+                                    requestAction: viewModel.requestPermission
+                                )
+                                .padding(.horizontal)
+                            }
+                            
+                            // Error Message
+                            if let error = viewModel.errorMessage {
+                                Text(error)
+                                    .font(.caption)
+                                    .foregroundStyle(.red)
+                                    .padding()
+                                    .background(Color.red.opacity(0.1))
+                                    .cornerRadius(8)
+                                    .padding(.horizontal)
+                            }
+                            
+                            // Stats Cards
+                            HStack(spacing: 12) {
+                                StatsCardView(
+                                    title: "Min",
+                                    value: viewModel.minSpeedFormatted,
+                                    color: .green
+                                )
+                                
+                                StatsCardView(
+                                    title: "Avg",
+                                    value: viewModel.averageSpeedFormatted,
+                                    color: .orange
+                                )
+                                
+                                StatsCardView(
+                                    title: "Max",
+                                    value: viewModel.maxSpeedFormatted,
+                                    color: .red
+                                )
+                            }
                             .padding(.horizontal)
+                            
+                            // Start/Stop Button
+                            TrackingButton(
+                                isTracking: viewModel.isTracking,
+                                action: viewModel.toggleTracking
+                            )
+                            .padding(.horizontal)
+                        }
                     }
                 }
-                .padding(.vertical)
             }
             .navigationTitle("Speed Tracker")
             .navigationBarTitleDisplayMode(.inline)

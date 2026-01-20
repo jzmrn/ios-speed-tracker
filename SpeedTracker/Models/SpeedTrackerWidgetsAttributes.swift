@@ -12,6 +12,7 @@ struct SpeedTrackerWidgetsAttributes: ActivityAttributes {
     public struct ContentState: Codable, Hashable {
         var currentSpeed: Double
         var maxSpeed: Double
+        var minSpeed: Double
         var averageSpeed: Double
         var speedUnit: String
         var isTracking: Bool
@@ -22,6 +23,10 @@ struct SpeedTrackerWidgetsAttributes: ActivityAttributes {
         
         var maxSpeedFormatted: String {
             String(format: "%.1f", maxSpeed)
+        }
+        
+        var minSpeedFormatted: String {
+            String(format: "%.1f", minSpeed)
         }
         
         var averageSpeedFormatted: String {

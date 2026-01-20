@@ -10,7 +10,6 @@ import SwiftUI
 struct StatsCardView: View {
     let title: String
     let value: String
-    let unit: String
     let color: Color
     
     var body: some View {
@@ -26,10 +25,6 @@ struct StatsCardView: View {
                 .foregroundStyle(color)
                 .contentTransition(.numericText())
                 .animation(.spring(duration: 0.3), value: value)
-            
-            Text(unit)
-                .font(.caption)
-                .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 20)
@@ -46,8 +41,8 @@ struct StatsCardView: View {
 
 #Preview {
     HStack {
-        StatsCardView(title: "Max Speed", value: "124.5", unit: "km/h", color: .red)
-        StatsCardView(title: "Avg Speed", value: "67.3", unit: "km/h", color: .orange)
+        StatsCardView(title: "Max Speed", value: "124.5", color: .red)
+        StatsCardView(title: "Avg Speed", value: "67.3", color: .orange)
     }
     .padding()
 }

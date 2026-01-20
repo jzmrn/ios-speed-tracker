@@ -107,7 +107,7 @@ struct SessionRowView: View {
                 .foregroundStyle(.secondary)
             
             // Stats
-            HStack(spacing: 20) {
+            HStack(spacing: 16) {
                 StatBadge(
                     icon: "speedometer",
                     value: String(format: "%.1f", session.maxSpeed(in: speedUnit)),
@@ -122,14 +122,33 @@ struct SessionRowView: View {
                     color: .orange
                 )
                 
-                Spacer()
+                StatBadge(
+                    icon: "point.topleft.down.to.point.bottomright.curvepath.fill",
+                    value: formatDistance(session.totalDistance(in: speedUnit), unit: speedUnit),
+                    label: "Dist",
+                    color: .blue
+                )
                 
-                Text(speedUnit.rawValue)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                StatBadge(
+                    icon: "arrow.up.right",
+                    value: String(format: "%.0f m", session.elevationGain),
+                    label: "Elev",
+                    color: .green
+                )
+                
+                Spacer()
             }
         }
         .padding(.vertical, 4)
+    }
+    
+    private func formatDistance(_ distance: Double, unit: SpeedUnit) -> String {
+        switch unit {
+        case .kmh:
+            return String(format: "%.2f km", distance)
+        case .mph:
+            return String(format: "%.2f mi", distance)
+        }
     }
 }
 
@@ -173,7 +192,7 @@ struct SessionDetailView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 24) {
-                    // Header
+                    // Header - Date and Time
                     VStack(spacing: 8) {
                         Text(session.startTime, style: .date)
                             .font(.title2)
@@ -185,11 +204,8 @@ struct SessionDetailView: View {
                     }
                     .padding(.top)
                     
-                    // Stats Grid
-                    LazyVGrid(columns: [
-                        GridItem(.flexible()),
-                        GridItem(.flexible())
-                    ], spacing: 16) {
+                    // Duration, Distance, and Data Points Cards
+                    HStack(spacing: 12) {
                         DetailStatCard(
                             title: "Duration",
                             value: session.formattedDuration,
@@ -198,17 +214,10 @@ struct SessionDetailView: View {
                         )
                         
                         DetailStatCard(
-                            title: "Max Speed",
-                            value: String(format: "%.1f %@", session.maxSpeed(in: speedUnit), speedUnit.rawValue),
-                            icon: "speedometer",
-                            color: .red
-                        )
-                        
-                        DetailStatCard(
-                            title: "Avg Speed",
-                            value: String(format: "%.1f %@", session.averageSpeed(in: speedUnit), speedUnit.rawValue),
-                            icon: "gauge.medium",
-                            color: .orange
+                            title: "Distance",
+                            value: formatDetailDistance(session.totalDistance(in: speedUnit), unit: speedUnit),
+                            icon: "point.topleft.down.to.point.bottomright.curvepath.fill",
+                            color: .cyan
                         )
                         
                         DetailStatCard(
@@ -220,17 +229,80 @@ struct SessionDetailView: View {
                     }
                     .padding(.horizontal)
                     
-                    // Speed Graph
+                    // MARK: - Speed Section
                     if !session.records.isEmpty {
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text("Speed Over Time")
-                                .font(.headline)
+                        VStack(alignment: .leading, spacing: 16) {
+                            Text("Speed")
+                                .font(.title3)
+                                .fontWeight(.semibold)
                                 .padding(.horizontal)
                             
+                            // Speed Graph
                             SpeedGraphView(
                                 records: session.records,
                                 unit: speedUnit
                             )
+                            .padding(.horizontal)
+                            
+                            // Speed Stats
+                            LazyVGrid(columns: [
+                                GridItem(.flexible()),
+                                GridItem(.flexible()),
+                                GridItem(.flexible())
+                            ], spacing: 12) {
+                                DetailStatCard(
+                                    title: "Min Speed",
+                                    value: String(format: "%.1f %@", session.minSpeed(in: speedUnit), speedUnit.rawValue),
+                                    icon: "gauge.with.dots.needle.0percent",
+                                    color: .green
+                                )
+                                
+                                DetailStatCard(
+                                    title: "Avg Speed",
+                                    value: String(format: "%.1f %@", session.averageSpeed(in: speedUnit), speedUnit.rawValue),
+                                    icon: "gauge.medium",
+                                    color: .orange
+                                )
+                                
+                                DetailStatCard(
+                                    title: "Max Speed",
+                                    value: String(format: "%.1f %@", session.maxSpeed(in: speedUnit), speedUnit.rawValue),
+                                    icon: "speedometer",
+                                    color: .red
+                                )
+                            }
+                            .padding(.horizontal)
+                        }
+                    }
+                    
+                    // MARK: - Elevation Section
+                    if !session.records.isEmpty {
+                        VStack(alignment: .leading, spacing: 16) {
+                            Text("Elevation")
+                                .font(.title3)
+                                .fontWeight(.semibold)
+                                .padding(.horizontal)
+                            
+                            // Elevation Graph
+                            ElevationGraphView(records: session.records)
+                                .padding(.horizontal)
+                            
+                            // Elevation Stats
+                            HStack(spacing: 16) {
+                                DetailStatCard(
+                                    title: "Elevation Gain",
+                                    value: String(format: "%.0f m", session.elevationGain),
+                                    icon: "arrow.up.right",
+                                    color: .green
+                                )
+                                
+                                DetailStatCard(
+                                    title: "Elevation Loss",
+                                    value: String(format: "%.0f m", session.elevationLoss),
+                                    icon: "arrow.down.right",
+                                    color: .pink
+                                )
+                            }
                             .padding(.horizontal)
                         }
                     }
@@ -247,6 +319,15 @@ struct SessionDetailView: View {
                     }
                 }
             }
+        }
+    }
+    
+    private func formatDetailDistance(_ distance: Double, unit: SpeedUnit) -> String {
+        switch unit {
+        case .kmh:
+            return String(format: "%.2f km", distance)
+        case .mph:
+            return String(format: "%.2f mi", distance)
         }
     }
 }

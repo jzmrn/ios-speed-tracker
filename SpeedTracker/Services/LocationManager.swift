@@ -87,7 +87,8 @@ extension LocationManager: CLLocationManagerDelegate {
             timestamp: location.timestamp,
             speedMps: speed,
             latitude: location.coordinate.latitude,
-            longitude: location.coordinate.longitude
+            longitude: location.coordinate.longitude,
+            altitude: location.altitude
         )
         speedSubject.send(record)
     }

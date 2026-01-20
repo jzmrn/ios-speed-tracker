@@ -22,6 +22,7 @@
 		7C5D9C69D93CABBC3509F40A /* SpeedTrackerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF583BD3BEF223B6CB15B99 /* SpeedTrackerApp.swift */; };
 		973C6878EE47C4B89D8CF059 /* SpeedTrackerWidgetsAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BEC97BD69DF88CEF8A0C94C /* SpeedTrackerWidgetsAttributes.swift */; };
 		9968A4C57A7C0AA96A2795E1 /* StatsCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA8B7F3F931563DEDAB501EB /* StatsCardView.swift */; };
+		A1625066D5BA7293A80F7D60 /* ElevationGraphView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87DF3D5C417148200E06E4B9 /* ElevationGraphView.swift */; };
 		A8DAAB9301407FF8D5218E37 /* SpeedTrackerWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 6126F52903E39B1F1F4E8BC6 /* SpeedTrackerWidgetsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		BD3CB81D5F44CDACF4EBDA4E /* TrackingButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85A50210FD604CA18A8E7713 /* TrackingButton.swift */; };
 		C5D9012081957F856C3750BD /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0653815B80965B8209E1631 /* LiveActivityManager.swift */; };
@@ -66,6 +67,7 @@
 		75010A62D502ED6FBEB3050D /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
 		8093398FCFA9F07C88386CB0 /* SpeedTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SpeedTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		85A50210FD604CA18A8E7713 /* TrackingButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackingButton.swift; sourceTree = "<group>"; };
+		87DF3D5C417148200E06E4B9 /* ElevationGraphView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElevationGraphView.swift; sourceTree = "<group>"; };
 		8BEC97BD69DF88CEF8A0C94C /* SpeedTrackerWidgetsAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedTrackerWidgetsAttributes.swift; sourceTree = "<group>"; };
 		8C65FE4F6EA8D992973E2791 /* SpeedGraphView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedGraphView.swift; sourceTree = "<group>"; };
 		93AA14D32E7F66E92C8E58EC /* TrackingSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackingSession.swift; sourceTree = "<group>"; };
@@ -160,6 +162,7 @@
 			isa = PBXGroup;
 			children = (
 				335473CDFDB1125650240F4A /* ContentView.swift */,
+				87DF3D5C417148200E06E4B9 /* ElevationGraphView.swift */,
 				4C17733C4C7843EED94D6DAE /* SessionHistoryView.swift */,
 				8C65FE4F6EA8D992973E2791 /* SpeedGraphView.swift */,
 				C98A2DC379F55797692B48AB /* SpeedometerView.swift */,
@@ -289,6 +292,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				D797F8E9C47ED67AC5878D69 /* ContentView.swift in Sources */,
+				A1625066D5BA7293A80F7D60 /* ElevationGraphView.swift in Sources */,
 				C5D9012081957F856C3750BD /* LiveActivityManager.swift in Sources */,
 				707B32DC6C987A053CFFE175 /* LocationManager.swift in Sources */,
 				279BB85DB84A6020E0FF2983 /* SessionHistoryView.swift in Sources */,

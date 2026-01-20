@@ -15,7 +15,7 @@ class LiveActivityManager: ObservableObject {
     
     private var currentActivity: Activity<SpeedTrackerWidgetsAttributes>?
     
-    func startActivity(speed: Double, maxSpeed: Double, avgSpeed: Double, unit: SpeedUnit) {
+    func startActivity(speed: Double, maxSpeed: Double, minSpeed: Double, avgSpeed: Double, unit: SpeedUnit) {
         guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
         
         // End any existing activities before starting new one
@@ -29,6 +29,7 @@ class LiveActivityManager: ObservableObject {
         let state = SpeedTrackerWidgetsAttributes.ContentState(
             currentSpeed: speed,
             maxSpeed: maxSpeed,
+            minSpeed: minSpeed,
             averageSpeed: avgSpeed,
             speedUnit: unit.rawValue,
             isTracking: true
@@ -50,12 +51,13 @@ class LiveActivityManager: ObservableObject {
         }
     }
     
-    func updateActivity(speed: Double, maxSpeed: Double, avgSpeed: Double, unit: SpeedUnit) {
+    func updateActivity(speed: Double, maxSpeed: Double, minSpeed: Double, avgSpeed: Double, unit: SpeedUnit) {
         guard let activity = currentActivity else { return }
         
         let state = SpeedTrackerWidgetsAttributes.ContentState(
             currentSpeed: speed,
             maxSpeed: maxSpeed,
+            minSpeed: minSpeed,
             averageSpeed: avgSpeed,
             speedUnit: unit.rawValue,
             isTracking: true
@@ -74,6 +76,7 @@ class LiveActivityManager: ObservableObject {
         let state = SpeedTrackerWidgetsAttributes.ContentState(
             currentSpeed: 0,
             maxSpeed: 0,
+            minSpeed: 0,
             averageSpeed: 0,
             speedUnit: "km/h",
             isTracking: false
@@ -92,6 +95,7 @@ class LiveActivityManager: ObservableObject {
             let state = SpeedTrackerWidgetsAttributes.ContentState(
                 currentSpeed: 0,
                 maxSpeed: 0,
+                minSpeed: 0,
                 averageSpeed: 0,
                 speedUnit: "km/h",
                 isTracking: false

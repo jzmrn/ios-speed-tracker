@@ -34,7 +34,9 @@ class SessionStore: ObservableObject {
             return
         }
         
-        sessions.insert(session, at: 0) // Add new sessions at the beginning
+        // Finalize session to calculate and store distance/elevation
+        let finalizedSession = session.finalized()
+        sessions.insert(finalizedSession, at: 0) // Add new sessions at the beginning
         persistSessions()
     }
     

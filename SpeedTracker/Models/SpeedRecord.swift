@@ -13,13 +13,15 @@ struct SpeedRecord: Identifiable, Equatable, Codable {
     let speedMps: Double // Speed in meters per second
     let latitude: Double
     let longitude: Double
+    let altitude: Double // Altitude in meters
     
-    init(id: UUID = UUID(), timestamp: Date, speedMps: Double, latitude: Double, longitude: Double) {
+    init(id: UUID = UUID(), timestamp: Date, speedMps: Double, latitude: Double, longitude: Double, altitude: Double = 0) {
         self.id = id
         self.timestamp = timestamp
         self.speedMps = speedMps
         self.latitude = latitude
         self.longitude = longitude
+        self.altitude = altitude
     }
     
     // Speed in km/h

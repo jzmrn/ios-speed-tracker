@@ -14,6 +14,7 @@ class SpeedTrackingViewModel: ObservableObject {
     // MARK: - Published Properties
     @Published var currentSpeed: Double = 0
     @Published var maxSpeed: Double = 0
+    @Published var minSpeed: Double = Double.infinity
     @Published var averageSpeed: Double = 0
     @Published var speedRecords: [SpeedRecord] = []
     @Published var isTracking = false
@@ -38,6 +39,11 @@ class SpeedTrackingViewModel: ObservableObject {
     
     var maxSpeedFormatted: String {
         String(format: "%.1f", maxSpeed * speedUnit.multiplier)
+    }
+    
+    var minSpeedFormatted: String {
+        let displaySpeed = minSpeed == Double.infinity ? 0 : minSpeed
+        return String(format: "%.1f", displaySpeed * speedUnit.multiplier)
     }
     
     var averageSpeedFormatted: String {
@@ -127,6 +133,7 @@ class SpeedTrackingViewModel: ObservableObject {
         // Reset state
         speedRecords = []
         maxSpeed = 0
+        minSpeed = Double.infinity
         averageSpeed = 0
         currentSpeed = 0
         sessionDuration = 0
@@ -144,6 +151,7 @@ class SpeedTrackingViewModel: ObservableObject {
         liveActivityManager.startActivity(
             speed: 0,
             maxSpeed: 0,
+            minSpeed: 0,
             avgSpeed: 0,
             unit: speedUnit
         )
@@ -182,9 +190,11 @@ class SpeedTrackingViewModel: ObservableObject {
         
         // Update Live Activity with new unit
         if isTracking {
+            let displayMinSpeed = minSpeed == Double.infinity ? 0 : minSpeed
             liveActivityManager.updateActivity(
                 speed: currentSpeed * speedUnit.multiplier,
                 maxSpeed: maxSpeed * speedUnit.multiplier,
+                minSpeed: displayMinSpeed * speedUnit.multiplier,
                 avgSpeed: averageSpeed * speedUnit.multiplier,
                 unit: speedUnit
             )
@@ -206,6 +216,11 @@ class SpeedTrackingViewModel: ObservableObject {
             maxSpeed = record.speedMps
         }
         
+        // Update min speed (only for valid positive speeds)
+        if record.speedMps >= 0 && record.speedMps < minSpeed {
+            minSpeed = record.speedMps
+        }
+        
         // Calculate average speed
         let validSpeeds = speedRecords.filter { $0.speedMps >= 0 }
         if !validSpeeds.isEmpty {
@@ -214,9 +229,11 @@ class SpeedTrackingViewModel: ObservableObject {
         }
         
         // Update Live Activity
+        let displayMinSpeed = minSpeed == Double.infinity ? 0 : minSpeed
         liveActivityManager.updateActivity(
             speed: record.speedMps * speedUnit.multiplier,
             maxSpeed: maxSpeed * speedUnit.multiplier,
+            minSpeed: displayMinSpeed * speedUnit.multiplier,
             avgSpeed: averageSpeed * speedUnit.multiplier,
             unit: speedUnit
         )

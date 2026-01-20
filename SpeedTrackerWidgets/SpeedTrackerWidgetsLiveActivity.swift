@@ -18,34 +18,18 @@ struct SpeedTrackerWidgetsLiveActivity: Widget {
             DynamicIsland {
                 // Expanded UI
                 DynamicIslandExpandedRegion(.leading) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("MAX")
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                        Text(context.state.maxSpeedFormatted)
-                            .font(.title2)
-                            .fontWeight(.bold)
-                            .foregroundStyle(.red)
-                    }
+                    EmptyView()
                 }
                 
                 DynamicIslandExpandedRegion(.trailing) {
-                    VStack(alignment: .trailing, spacing: 2) {
-                        Text("AVG")
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                        Text(context.state.averageSpeedFormatted)
-                            .font(.title2)
-                            .fontWeight(.bold)
-                            .foregroundStyle(.orange)
-                    }
+                    EmptyView()
                 }
                 
                 DynamicIslandExpandedRegion(.center) {
                     VStack(spacing: 2) {
                         Text(context.state.currentSpeedFormatted)
                             .font(.system(size: 44, weight: .bold, design: .rounded))
-                            .foregroundStyle(.green)
+                            .foregroundStyle(.primary)
                         Text(context.state.speedUnit)
                             .font(.caption)
                             .foregroundStyle(.secondary)
@@ -53,13 +37,7 @@ struct SpeedTrackerWidgetsLiveActivity: Widget {
                 }
                 
                 DynamicIslandExpandedRegion(.bottom) {
-                    HStack {
-                        Image(systemName: "location.fill")
-                            .foregroundStyle(.green)
-                        Text("Speed Tracking Active")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
+                    EmptyView()
                 }
             } compactLeading: {
                 Image(systemName: "speedometer")
@@ -68,7 +46,7 @@ struct SpeedTrackerWidgetsLiveActivity: Widget {
                 Text(context.state.currentSpeedFormatted)
                     .font(.system(.body, design: .rounded))
                     .fontWeight(.bold)
-                    .foregroundStyle(.green)
+                    .foregroundStyle(.primary)
             } minimal: {
                 Image(systemName: "speedometer")
                     .foregroundStyle(.green)
@@ -87,7 +65,7 @@ struct LockScreenView: View {
             VStack(spacing: 2) {
                 Text(context.state.currentSpeedFormatted)
                     .font(.system(size: 48, weight: .bold, design: .rounded))
-                    .foregroundStyle(.green)
+                    .foregroundStyle(.primary)
                 Text(context.state.speedUnit)
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -100,7 +78,7 @@ struct LockScreenView: View {
                 .frame(width: 1, height: 60)
             
             // Stats
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 6) {
                 HStack {
                     Image(systemName: "arrow.up")
                         .font(.caption)
@@ -115,6 +93,15 @@ struct LockScreenView: View {
                         .font(.caption)
                         .foregroundStyle(.orange)
                     Text("Avg: \(context.state.averageSpeedFormatted)")
+                        .font(.subheadline)
+                        .fontWeight(.medium)
+                }
+                
+                HStack {
+                    Image(systemName: "arrow.down")
+                        .font(.caption)
+                        .foregroundStyle(.green)
+                    Text("Min: \(context.state.minSpeedFormatted)")
                         .font(.subheadline)
                         .fontWeight(.medium)
                 }
@@ -133,6 +120,7 @@ struct LockScreenView: View {
     SpeedTrackerWidgetsAttributes.ContentState(
         currentSpeed: 85.2,
         maxSpeed: 124.5,
+        minSpeed: 12.3,
         averageSpeed: 67.3,
         speedUnit: "km/h",
         isTracking: true
