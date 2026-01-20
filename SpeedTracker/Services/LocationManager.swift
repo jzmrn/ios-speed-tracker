@@ -70,19 +70,26 @@ extension LocationManager: CLLocationManagerDelegate {
         currentLocation = location
         
         // Speed is in meters per second, -1 means invalid
-        let speed = max(0, location.speed)
+        var speed = location.speed
+        
+        #if targetEnvironment(simulator)
+        // Simulate speed in simulator since GPS speed is unavailable
+        if speed < 0 {
+            speed = Double.random(in: 5...25) // Simulate 18-90 km/h
+        }
+        #endif
+        
+        speed = max(0, speed)
         currentSpeed = speed
         
-        // Only record valid speeds
-        if location.speed >= 0 {
-            let record = SpeedRecord(
-                timestamp: location.timestamp,
-                speedMps: speed,
-                latitude: location.coordinate.latitude,
-                longitude: location.coordinate.longitude
-            )
-            speedSubject.send(record)
-        }
+        // Record speed (always record when tracking to capture the session)
+        let record = SpeedRecord(
+            timestamp: location.timestamp,
+            speedMps: speed,
+            latitude: location.coordinate.latitude,
+            longitude: location.coordinate.longitude
+        )
+        speedSubject.send(record)
     }
     
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {

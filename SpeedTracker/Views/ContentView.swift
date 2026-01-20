@@ -89,6 +89,13 @@ struct ContentView: View {
             .navigationTitle("Speed Tracker")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    NavigationLink {
+                        SessionHistoryView(sessionStore: viewModel.sessionStore)
+                    } label: {
+                        Image(systemName: "clock.arrow.circlepath")
+                    }
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(action: viewModel.toggleSpeedUnit) {
                         Text(viewModel.speedUnit.rawValue)

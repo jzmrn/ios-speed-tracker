@@ -7,12 +7,20 @@
 
 import Foundation
 
-struct SpeedRecord: Identifiable, Equatable {
-    let id = UUID()
+struct SpeedRecord: Identifiable, Equatable, Codable {
+    let id: UUID
     let timestamp: Date
     let speedMps: Double // Speed in meters per second
     let latitude: Double
     let longitude: Double
+    
+    init(id: UUID = UUID(), timestamp: Date, speedMps: Double, latitude: Double, longitude: Double) {
+        self.id = id
+        self.timestamp = timestamp
+        self.speedMps = speedMps
+        self.latitude = latitude
+        self.longitude = longitude
+    }
     
     // Speed in km/h
     var speedKmh: Double {

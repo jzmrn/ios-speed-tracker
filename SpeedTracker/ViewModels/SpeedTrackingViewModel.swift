@@ -25,6 +25,7 @@ class SpeedTrackingViewModel: ObservableObject {
     // MARK: - Dependencies
     private let locationManager: LocationManager
     let liveActivityManager: LiveActivityManager
+    let sessionStore: SessionStore
     
     // MARK: - Private Properties
     private var cancellables = Set<AnyCancellable>()
@@ -79,9 +80,11 @@ class SpeedTrackingViewModel: ObservableObject {
     
     // MARK: - Initialization
     init(locationManager: LocationManager? = nil,
-         liveActivityManager: LiveActivityManager? = nil) {
+         liveActivityManager: LiveActivityManager? = nil,
+         sessionStore: SessionStore? = nil) {
         self.locationManager = locationManager ?? LocationManager()
         self.liveActivityManager = liveActivityManager ?? LiveActivityManager()
+        self.sessionStore = sessionStore ?? SessionStore()
         
         setupBindings()
     }
@@ -150,8 +153,12 @@ class SpeedTrackingViewModel: ObservableObject {
         // Stop location updates
         locationManager.stopTracking()
         
-        // End session
-        currentSession?.endTime = Date()
+        // End session and save - properly mutate the struct
+        if var session = currentSession {
+            session.endTime = Date()
+            currentSession = session
+            sessionStore.saveSession(session)
+        }
         
         // Stop timer
         stopTimer()
@@ -187,7 +194,12 @@ class SpeedTrackingViewModel: ObservableObject {
     // MARK: - Private Methods
     private func handleSpeedRecord(_ record: SpeedRecord) {
         speedRecords.append(record)
-        currentSession?.records.append(record)
+        
+        // Properly mutate the struct by reassigning
+        if var session = currentSession {
+            session.records.append(record)
+            currentSession = session
+        }
         
         // Update max speed
         if record.speedMps > maxSpeed {

@@ -3,15 +3,17 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 77;
+	objectVersion = 63;
 	objects = {
 
 /* Begin PBXBuildFile section */
 		0B60CAAEE1DD09544DFFFF17 /* SpeedometerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C98A2DC379F55797692B48AB /* SpeedometerView.swift */; };
 		234F42F345F71337063D911A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9CAB04BF2D2FEE5053C306D5 /* Assets.xcassets */; };
+		279BB85DB84A6020E0FF2983 /* SessionHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C17733C4C7843EED94D6DAE /* SessionHistoryView.swift */; };
 		3AAA250AEA84B5A3A50EFFFD /* SpeedTrackerWidgetsLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BE64247B71904888215681E /* SpeedTrackerWidgetsLiveActivity.swift */; };
 		4014013B8D2A96B960D34155 /* SpeedGraphView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C65FE4F6EA8D992973E2791 /* SpeedGraphView.swift */; };
 		42C349BFDFF865486523B1BD /* TrackingSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93AA14D32E7F66E92C8E58EC /* TrackingSession.swift */; };
+		49F9E560EB78FA372157F4E5 /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D201C7B4E96B8B49003F5051 /* SessionStore.swift */; };
 		4A8BD07CB2CCC632DBA5CB63 /* SpeedTrackerWidgetsAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF9C36307E4463A7E5163D8A /* SpeedTrackerWidgetsAttributes.swift */; };
 		557D5D57C8AAB59D67B19C59 /* SpeedRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0759CD48994EBFC2939C8313 /* SpeedRecord.swift */; };
 		6AA35CA18A08FD8CD90A4804 /* SpeedTrackingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3E8EFAC0F277E247F7B6C16 /* SpeedTrackingViewModel.swift */; };
@@ -57,11 +59,12 @@
 		0BE64247B71904888215681E /* SpeedTrackerWidgetsLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedTrackerWidgetsLiveActivity.swift; sourceTree = "<group>"; };
 		30413DB8C29FA80D0EB2944B /* SpeedTracker.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SpeedTracker.entitlements; sourceTree = "<group>"; };
 		335473CDFDB1125650240F4A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		4C17733C4C7843EED94D6DAE /* SessionHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionHistoryView.swift; sourceTree = "<group>"; };
 		51939730156CECC3B26452DC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		6126F52903E39B1F1F4E8BC6 /* SpeedTrackerWidgetsExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = SpeedTrackerWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		6126F52903E39B1F1F4E8BC6 /* SpeedTrackerWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SpeedTrackerWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		70ABE314E950CBAA28D6A2B6 /* SpeedTrackerWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SpeedTrackerWidgets.entitlements; sourceTree = "<group>"; };
 		75010A62D502ED6FBEB3050D /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
-		8093398FCFA9F07C88386CB0 /* SpeedTracker.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SpeedTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8093398FCFA9F07C88386CB0 /* SpeedTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SpeedTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		85A50210FD604CA18A8E7713 /* TrackingButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackingButton.swift; sourceTree = "<group>"; };
 		8BEC97BD69DF88CEF8A0C94C /* SpeedTrackerWidgetsAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedTrackerWidgetsAttributes.swift; sourceTree = "<group>"; };
 		8C65FE4F6EA8D992973E2791 /* SpeedGraphView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedGraphView.swift; sourceTree = "<group>"; };
@@ -71,6 +74,7 @@
 		B0653815B80965B8209E1631 /* LiveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityManager.swift; sourceTree = "<group>"; };
 		B9875A0ED6214DA8B6EED93E /* SpeedTrackerWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedTrackerWidgetsBundle.swift; sourceTree = "<group>"; };
 		C98A2DC379F55797692B48AB /* SpeedometerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedometerView.swift; sourceTree = "<group>"; };
+		D201C7B4E96B8B49003F5051 /* SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
 		DEF583BD3BEF223B6CB15B99 /* SpeedTrackerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedTrackerApp.swift; sourceTree = "<group>"; };
 		DF9C36307E4463A7E5163D8A /* SpeedTrackerWidgetsAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedTrackerWidgetsAttributes.swift; sourceTree = "<group>"; };
 		E3E8EFAC0F277E247F7B6C16 /* SpeedTrackingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedTrackingViewModel.swift; sourceTree = "<group>"; };
@@ -147,6 +151,7 @@
 			children = (
 				B0653815B80965B8209E1631 /* LiveActivityManager.swift */,
 				75010A62D502ED6FBEB3050D /* LocationManager.swift */,
+				D201C7B4E96B8B49003F5051 /* SessionStore.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -155,6 +160,7 @@
 			isa = PBXGroup;
 			children = (
 				335473CDFDB1125650240F4A /* ContentView.swift */,
+				4C17733C4C7843EED94D6DAE /* SessionHistoryView.swift */,
 				8C65FE4F6EA8D992973E2791 /* SpeedGraphView.swift */,
 				C98A2DC379F55797692B48AB /* SpeedometerView.swift */,
 				EA8B7F3F931563DEDAB501EB /* StatsCardView.swift */,
@@ -219,14 +225,12 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1500;
+				LastUpgradeCheck = 2620;
 				TargetAttributes = {
 					11A96172A9EA875B33810C27 = {
-						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 					83587C117F93218EE9CF18A5 = {
-						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -241,7 +245,6 @@
 			);
 			mainGroup = 0DC9689EF5F4A5DD9922D95A;
 			minimizedProjectReferenceProxies = 1;
-			preferredProjectObjectVersion = 77;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -288,6 +291,8 @@
 				D797F8E9C47ED67AC5878D69 /* ContentView.swift in Sources */,
 				C5D9012081957F856C3750BD /* LiveActivityManager.swift in Sources */,
 				707B32DC6C987A053CFFE175 /* LocationManager.swift in Sources */,
+				279BB85DB84A6020E0FF2983 /* SessionHistoryView.swift in Sources */,
+				49F9E560EB78FA372157F4E5 /* SessionStore.swift in Sources */,
 				4014013B8D2A96B960D34155 /* SpeedGraphView.swift in Sources */,
 				557D5D57C8AAB59D67B19C59 /* SpeedRecord.swift in Sources */,
 				7C5D9C69D93CABBC3509F40A /* SpeedTrackerApp.swift in Sources */,
@@ -323,7 +328,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.speedtracker.app.widgets;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jzmrn.speedtracker.app.widgets;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				SUPPORTS_LIVE_ACTIVITIES = YES;
@@ -335,6 +340,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -367,9 +373,10 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 5BSRS2UH47;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -391,6 +398,7 @@
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -410,7 +418,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.speedtracker.app;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jzmrn.speedtracker.app;
 				SDKROOT = iphoneos;
 				SUPPORTS_LIVE_ACTIVITIES = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -430,7 +438,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.speedtracker.app;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jzmrn.speedtracker.app;
 				SDKROOT = iphoneos;
 				SUPPORTS_LIVE_ACTIVITIES = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -441,6 +449,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -473,9 +482,10 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 5BSRS2UH47;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -490,6 +500,7 @@
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
@@ -508,7 +519,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.speedtracker.app.widgets;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jzmrn.speedtracker.app.widgets;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				SUPPORTS_LIVE_ACTIVITIES = YES;

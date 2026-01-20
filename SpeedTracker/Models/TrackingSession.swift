@@ -7,11 +7,18 @@
 
 import Foundation
 
-struct TrackingSession: Identifiable {
-    let id = UUID()
+struct TrackingSession: Identifiable, Codable {
+    let id: UUID
     let startTime: Date
     var endTime: Date?
-    var records: [SpeedRecord] = []
+    var records: [SpeedRecord]
+    
+    init(id: UUID = UUID(), startTime: Date, endTime: Date? = nil, records: [SpeedRecord] = []) {
+        self.id = id
+        self.startTime = startTime
+        self.endTime = endTime
+        self.records = records
+    }
     
     var duration: TimeInterval {
         let end = endTime ?? Date()

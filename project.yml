@@ -5,6 +5,23 @@ options:
     iOS: "17.0"
   xcodeVersion: "15.0"
   generateEmptyDirectories: true
+  createIntermediateGroups: true
+
+schemes:
+  SpeedTracker:
+    build:
+      targets:
+        SpeedTracker: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
 
 settings:
   base:
@@ -35,6 +52,26 @@ targets:
       properties:
         com.apple.security.application-groups:
           - group.com.speedtracker.app
+    info:
+      path: SpeedTracker/Info.plist
+      properties:
+        UIBackgroundModes:
+          - location
+        NSLocationWhenInUseUsageDescription: "Speed Tracker needs location access to measure your current speed using GPS."
+        NSLocationAlwaysAndWhenInUseUsageDescription: "Speed Tracker needs background location access to continue measuring your speed when the app is minimized and to update the Live Activity."
+        NSSupportsLiveActivities: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UILaunchScreen:
+          UIColorName: AccentColor
+          UIImageName: ""
     dependencies:
       - target: SpeedTrackerWidgetsExtension
 
