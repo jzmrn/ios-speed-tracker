@@ -73,8 +73,8 @@ struct ElevationGraphView: View {
     
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            if records.isEmpty {
-                // Empty state
+            if records.count < 2 {
+                // Empty/insufficient data state
                 ZStack {
                     RoundedRectangle(cornerRadius: 12)
                         .fill(Color.gray.opacity(0.1))
@@ -84,7 +84,7 @@ struct ElevationGraphView: View {
                             .font(.largeTitle)
                             .foregroundStyle(.tertiary)
                         
-                        Text("No elevation data available")
+                        Text("Not enough data to display elevation graph")
                             .font(.caption)
                             .foregroundStyle(.tertiary)
                     }

@@ -110,7 +110,7 @@ struct RouteMapView: View {
                             .font(.largeTitle)
                             .foregroundStyle(.tertiary)
                         
-                        Text("Not enough data to display route")
+                        Text("Not enough data to display route map")
                             .font(.caption)
                             .foregroundStyle(.tertiary)
                     }
