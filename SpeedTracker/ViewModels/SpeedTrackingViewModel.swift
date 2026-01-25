@@ -33,6 +33,7 @@ class SpeedTrackingViewModel: ObservableObject {
     // MARK: - Private Properties
     private var cancellables = Set<AnyCancellable>()
     private var timer: Timer?
+    private var trackingStartedAt: Date?  // When the user pressed start button
     
     // MARK: - Computed Properties
     var currentSpeedFormatted: String {
@@ -143,6 +144,7 @@ class SpeedTrackingViewModel: ObservableObject {
         // Enter waiting state - session will start when first valid data arrives
         isWaitingForGPS = true
         currentSession = nil
+        trackingStartedAt = Date()  // Record when user pressed start
         
         // Start location updates
         locationManager.startTracking()
@@ -205,6 +207,7 @@ class SpeedTrackingViewModel: ObservableObject {
         currentSpeed = 0
         sessionDuration = 0
         currentSession = nil
+        trackingStartedAt = nil
     }
     
     func toggleTracking() {
@@ -233,11 +236,24 @@ class SpeedTrackingViewModel: ObservableObject {
     
     // MARK: - Private Methods
     private func handleSpeedRecord(_ record: SpeedRecord) {
-        // If we're waiting for GPS, this is the first valid data point
-        // Initialize the session now with the record's timestamp as start time
+        // If we're waiting for GPS, check if this is a fresh location update
+        // iOS can return cached locations with timestamps from before tracking started
         if isWaitingForGPS {
+            guard let startedAt = trackingStartedAt else { return }
+            
+            // Allow 2 second tolerance for GPS timing variations
+            let tolerance: TimeInterval = 2.0
+            let cutoffTime = startedAt.addingTimeInterval(-tolerance)
+            
+            // Reject stale cached locations - keep waiting for fresh GPS data
+            guard record.timestamp >= cutoffTime else {
+                print("Rejected stale cached location: timestamp \(record.timestamp) is before tracking started at \(startedAt)")
+                return
+            }
+            
+            // This is fresh data - start the session now
             isWaitingForGPS = false
-            currentSession = TrackingSession(startTime: record.timestamp)
+            currentSession = TrackingSession(startTime: Date())  // Use current time, not GPS timestamp
             startTimer()
         }
         
