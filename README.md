@@ -9,6 +9,8 @@ A native iOS app that tracks your speed using GPS with background tracking and L
 - 📱 **Live Activity & Dynamic Island** - See your speed on the lock screen and Dynamic Island
 - 📊 **Statistics Dashboard** - Current, max, and average speed display
 - 📈 **Speed Graph** - Visual representation of speed over time
+- 📈 **Altitude Graph** - Visual representation of the altitude over time
+- 📈 **Route Map** Visual representation of the recorded route
 - 🔄 **Unit Toggle** - Switch between km/h and mph
 
 ## Requirements
@@ -17,38 +19,6 @@ A native iOS app that tracks your speed using GPS with background tracking and L
 - Xcode 15.0+
 - Swift 5.9+
 - iPhone with GPS capability
-
-## Project Structure
-
-```
-SpeedTracker/
-├── App/
-│   └── SpeedTrackerApp.swift          # App entry point
-├── Views/
-│   ├── ContentView.swift              # Main dashboard
-│   ├── SpeedometerView.swift          # Current speed display
-│   ├── StatsCardView.swift            # Max/Avg speed cards
-│   ├── SpeedGraphView.swift           # Speed over time chart
-│   └── TrackingButton.swift           # Start/Stop button
-├── ViewModels/
-│   └── SpeedTrackingViewModel.swift   # Main business logic
-├── Models/
-│   ├── SpeedRecord.swift              # Speed data point model
-│   ├── TrackingSession.swift          # Session data model
-│   └── SpeedTrackerWidgetsAttributes.swift # Live Activity attributes
-├── Services/
-│   ├── LocationManager.swift          # Core Location wrapper
-│   └── LiveActivityManager.swift      # Live Activity handling
-├── Assets.xcassets/
-└── Info.plist
-
-SpeedTrackerWidgets/
-├── SpeedTrackerWidgetsBundle.swift
-├── SpeedTrackerWidgetsLiveActivity.swift
-├── SpeedTrackerWidgetsAttributes.swift
-├── Assets.xcassets/
-└── Info.plist
-```
 
 ## Setup
 
