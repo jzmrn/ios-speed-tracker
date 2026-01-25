@@ -27,6 +27,7 @@
 		C5D9012081957F856C3750BD /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0653815B80965B8209E1631 /* LiveActivityManager.swift */; };
 		CCED06952F2139FB009DC79E /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = CCED06942F2139FB009DC79E /* AppIcon.icon */; };
 		CCED06972F263A1C009DC79E /* DetailStatCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCED06962F263A1C009DC79E /* DetailStatCard.swift */; };
+		CCED06992F26A41A009DC79E /* RouteMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCED06982F26A41A009DC79E /* RouteMapView.swift */; };
 		D3DC1070E0D515F5AAC159BD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AF0DF5A894364FE1174940DD /* Assets.xcassets */; };
 		D797F8E9C47ED67AC5878D69 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 335473CDFDB1125650240F4A /* ContentView.swift */; };
 /* End PBXBuildFile section */
@@ -79,6 +80,7 @@
 		C98A2DC379F55797692B48AB /* SpeedometerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedometerView.swift; sourceTree = "<group>"; };
 		CCED06942F2139FB009DC79E /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		CCED06962F263A1C009DC79E /* DetailStatCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailStatCard.swift; sourceTree = "<group>"; };
+		CCED06982F26A41A009DC79E /* RouteMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteMapView.swift; sourceTree = "<group>"; };
 		D201C7B4E96B8B49003F5051 /* SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
 		DEF583BD3BEF223B6CB15B99 /* SpeedTrackerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedTrackerApp.swift; sourceTree = "<group>"; };
 		DF9C36307E4463A7E5163D8A /* SpeedTrackerWidgetsAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedTrackerWidgetsAttributes.swift; sourceTree = "<group>"; };
@@ -164,6 +166,7 @@
 		D9E8182DE55E291D07D10BD0 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				CCED06982F26A41A009DC79E /* RouteMapView.swift */,
 				335473CDFDB1125650240F4A /* ContentView.swift */,
 				87DF3D5C417148200E06E4B9 /* ElevationGraphView.swift */,
 				4C17733C4C7843EED94D6DAE /* SessionHistoryView.swift */,
@@ -300,6 +303,7 @@
 				C5D9012081957F856C3750BD /* LiveActivityManager.swift in Sources */,
 				707B32DC6C987A053CFFE175 /* LocationManager.swift in Sources */,
 				279BB85DB84A6020E0FF2983 /* SessionHistoryView.swift in Sources */,
+				CCED06992F26A41A009DC79E /* RouteMapView.swift in Sources */,
 				49F9E560EB78FA372157F4E5 /* SessionStore.swift in Sources */,
 				4014013B8D2A96B960D34155 /* SpeedGraphView.swift in Sources */,
 				557D5D57C8AAB59D67B19C59 /* SpeedRecord.swift in Sources */,
