@@ -320,22 +320,10 @@ struct SessionDetailView: View {
                     // MARK: - Route Map Section
                     if !session.validRecords.isEmpty {
                         VStack(alignment: .leading, spacing: 16) {
-                            HStack {
                                 Text("Route")
                                     .font(.title3)
                                     .fontWeight(.semibold)
-                                
-                                Spacer()
-                                
-                                Button {
-                                    showingFullScreenMap = true
-                                } label: {
-                                    Label("Expand", systemImage: "arrow.up.left.and.arrow.down.right")
-                                        .font(.subheadline)
-                                        .labelStyle(.iconOnly)
-                                }
-                            }
-                            .padding(.horizontal)
+                                    .padding(.horizontal)
                             
                             RouteMapView(
                                 records: session.validRecords,
@@ -344,7 +332,9 @@ struct SessionDetailView: View {
                             .padding(.horizontal)
                             .contentShape(Rectangle())
                             .onTapGesture {
-                                showingFullScreenMap = true
+                                if session.validRecords.count > 1 {
+                                    showingFullScreenMap = true
+                                }
                             }
                         }
                     }
