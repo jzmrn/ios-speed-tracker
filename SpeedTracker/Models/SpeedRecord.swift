@@ -56,3 +56,53 @@ enum SpeedUnit: String, CaseIterable {
         }
     }
 }
+
+// MARK: - Min-Max Decimation for Charts
+
+extension Array where Element == SpeedRecord {
+    /// Downsamples records using min-max decimation to preserve peaks while improving performance.
+    /// - Parameters:
+    ///   - threshold: Maximum number of records before downsampling kicks in (default: 300)
+    ///   - targetBuckets: Number of buckets to divide the data into (default: 150)
+    ///   - valueKeyPath: The key path to the value used for min/max comparison
+    /// - Returns: Downsampled array preserving min and max values per bucket, always including first and last records
+    func decimated(
+        threshold: Int = 300,
+        targetBuckets: Int = 150,
+        by valueKeyPath: KeyPath<SpeedRecord, Double>
+    ) -> [SpeedRecord] {
+        guard count > threshold else { return self }
+        guard let firstRecord = first, let lastRecord = last else { return self }
+        
+        let bucketSize = count / targetBuckets
+        var result: [SpeedRecord] = []
+        
+        // Always include the first record
+        result.append(firstRecord)
+        
+        // Process middle buckets (skip first and last record to avoid duplicates)
+        for start in Swift.stride(from: bucketSize, to: count - bucketSize, by: bucketSize) {
+            let end = Swift.min(start + bucketSize, count - 1)
+            let bucket = Array(self[start..<end])
+            
+            if let minRecord = bucket.min(by: { $0[keyPath: valueKeyPath] < $1[keyPath: valueKeyPath] }),
+               let maxRecord = bucket.max(by: { $0[keyPath: valueKeyPath] < $1[keyPath: valueKeyPath] }) {
+                // Add in chronological order
+                if minRecord.timestamp <= maxRecord.timestamp {
+                    result.append(minRecord)
+                    if minRecord.id != maxRecord.id { result.append(maxRecord) }
+                } else {
+                    result.append(maxRecord)
+                    if minRecord.id != maxRecord.id { result.append(minRecord) }
+                }
+            }
+        }
+        
+        // Always include the last record (if not already added)
+        if result.last?.id != lastRecord.id {
+            result.append(lastRecord)
+        }
+        
+        return result
+    }
+}

@@ -11,22 +11,69 @@ import Charts
 struct ElevationGraphView: View {
     let records: [SpeedRecord]
     
-    private var displayRecords: [SpeedRecord] {
-        // Limit to last 100 records for performance
-        Array(records.suffix(100))
+    @State private var displayRecords: [SpeedRecord] = []
+    @State private var isLoading = true
+    
+    private var startTime: Date? {
+        records.first?.timestamp
+    }
+    
+    private var endTime: Date? {
+        records.last?.timestamp
+    }
+    
+    private func elapsedTimeString(from date: Date) -> String {
+        guard let start = startTime else { return "" }
+        let elapsed = date.timeIntervalSince(start)
+        let minutes = Int(elapsed) / 60
+        let seconds = Int(elapsed) % 60
+        return String(format: "%d:%02d", minutes, seconds)
     }
     
     private var altitudeRange: (min: Double, max: Double) {
         let altitudes = displayRecords.map { $0.altitude }
         let minAlt = altitudes.min() ?? 0
         let maxAlt = altitudes.max() ?? 100
-        let padding = max((maxAlt - minAlt) * 0.1, 10) // At least 10m padding
-        return (minAlt - padding, maxAlt + padding)
+
+        // Extra headroom so axis labels are never clipped
+        let visualPadding = (maxAlt - minAlt) * 0.2
+
+        return (
+            min: minAlt - visualPadding,
+            max: maxAlt + visualPadding
+        )
+    }
+
+    private var avgAltitude: Double {
+        guard !displayRecords.isEmpty else { return 0 }
+        let total = displayRecords.reduce(0.0) { $0 + $1.altitude }
+        return total / Double(displayRecords.count)
+    }
+    
+    /// Creates gradient stops based on min/avg/max values mapped to green/orange/red
+    private var elevationGradient: LinearGradient {
+        let range = altitudeRange.max - altitudeRange.min
+        guard range > 0 else {
+            return LinearGradient(colors: [.green], startPoint: .bottom, endPoint: .top)
+        }
+        
+        // Calculate relative position for average (0 = bottom/min, 1 = top/max)
+        let avgStop: CGFloat = CGFloat((avgAltitude - altitudeRange.min) / range)
+        
+        return LinearGradient(
+            stops: [
+                .init(color: .green, location: 0.0),
+                .init(color: .orange, location: avgStop),
+                .init(color: .red, location: 1.0)
+            ],
+            startPoint: .bottom,
+            endPoint: .top
+        )
     }
     
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            if displayRecords.isEmpty {
+            if records.isEmpty {
                 // Empty state
                 ZStack {
                     RoundedRectangle(cornerRadius: 12)
@@ -43,6 +90,16 @@ struct ElevationGraphView: View {
                     }
                 }
                 .frame(height: 200)
+            } else if isLoading {
+                // Loading state
+                ZStack {
+                    RoundedRectangle(cornerRadius: 12)
+                        .fill(Color.gray.opacity(0.1))
+                    
+                    ProgressView()
+                        .scaleEffect(1.2)
+                }
+                .frame(height: 200)
             } else {
                 // Elevation chart
                 Chart {
@@ -51,38 +108,28 @@ struct ElevationGraphView: View {
                             x: .value("Time", record.timestamp),
                             y: .value("Elevation", record.altitude)
                         )
-                        .foregroundStyle(
-                            LinearGradient(
-                                colors: [.green, .brown],
-                                startPoint: .leading,
-                                endPoint: .trailing
-                            )
-                        )
+                        .foregroundStyle(elevationGradient)
                         .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round))
-                        
-                        AreaMark(
-                            x: .value("Time", record.timestamp),
-                            yStart: .value("Base", altitudeRange.min),
-                            yEnd: .value("Elevation", record.altitude)
-                        )
-                        .foregroundStyle(
-                            LinearGradient(
-                                colors: [.green.opacity(0.3), .green.opacity(0.05)],
-                                startPoint: .top,
-                                endPoint: .bottom
-                            )
-                        )
                     }
                 }
+                .chartXScale(domain: (startTime ?? Date())...(endTime ?? Date()))
                 .chartYScale(domain: altitudeRange.min...altitudeRange.max)
+                .chartPlotStyle { plotArea in
+                    plotArea
+                        .padding(.trailing, 16)
+                }
                 .chartXAxis {
-                    AxisMarks(values: .automatic(desiredCount: 4)) { _ in
+                    AxisMarks(preset: .aligned, values: .automatic(desiredCount: 4)) { value in
                         AxisGridLine()
-                        AxisValueLabel(format: .dateTime.minute().second())
+                        AxisValueLabel {
+                            if let date = value.as(Date.self) {
+                                Text(elapsedTimeString(from: date))
+                            }
+                        }
                     }
                 }
                 .chartYAxis {
-                    AxisMarks(position: .leading, values: .automatic(desiredCount: 5)) { value in
+                    AxisMarks(position: .leading, values: .automatic(desiredCount: 4)) { value in
                         AxisGridLine()
                         AxisValueLabel {
                             if let altitude = value.as(Double.self) {
@@ -92,28 +139,46 @@ struct ElevationGraphView: View {
                     }
                 }
                 .frame(height: 200)
+                .drawingGroup()
                 .padding(.vertical, 8)
             }
             
             // Legend
-            HStack {
-                Circle()
-                    .fill(
-                        LinearGradient(
-                            colors: [.green, .brown],
-                            startPoint: .leading,
-                            endPoint: .trailing
-                        )
-                    )
-                    .frame(width: 8, height: 8)
+            HStack(spacing: 12) {
+                HStack(spacing: 4) {
+                    Circle()
+                        .fill(.green)
+                        .frame(width: 6, height: 6)
+                    Text("Low")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
                 
-                Text("Elevation (m)")
+                HStack(spacing: 4) {
+                    Circle()
+                        .fill(.orange)
+                        .frame(width: 6, height: 6)
+                    Text("Avg")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+                
+                HStack(spacing: 4) {
+                    Circle()
+                        .fill(.red)
+                        .frame(width: 6, height: 6)
+                    Text("High")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+                
+                Text("(m)")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
                 
                 Spacer()
                 
-                if !displayRecords.isEmpty {
+                if !records.isEmpty {
                     Text("\(displayRecords.count) points")
                         .font(.caption2)
                         .foregroundStyle(.tertiary)
@@ -126,6 +191,15 @@ struct ElevationGraphView: View {
                 .fill(Color(.systemBackground))
                 .shadow(color: .black.opacity(0.05), radius: 10, x: 0, y: 4)
         )
+        .task(id: records.count) {
+            isLoading = true
+            let recordsToProcess = records
+            let decimated = await Task.detached(priority: .userInitiated) {
+                recordsToProcess.decimated(by: \.altitude)
+            }.value
+            displayRecords = decimated
+            isLoading = false
+        }
     }
 }
 
