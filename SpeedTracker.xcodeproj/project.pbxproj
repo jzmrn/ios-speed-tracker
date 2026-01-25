@@ -21,12 +21,12 @@
 		7AA97FB046DEA5B1F2131B67 /* SpeedTrackerWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9875A0ED6214DA8B6EED93E /* SpeedTrackerWidgetsBundle.swift */; };
 		7C5D9C69D93CABBC3509F40A /* SpeedTrackerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF583BD3BEF223B6CB15B99 /* SpeedTrackerApp.swift */; };
 		973C6878EE47C4B89D8CF059 /* SpeedTrackerWidgetsAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BEC97BD69DF88CEF8A0C94C /* SpeedTrackerWidgetsAttributes.swift */; };
-		9968A4C57A7C0AA96A2795E1 /* StatsCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA8B7F3F931563DEDAB501EB /* StatsCardView.swift */; };
 		A1625066D5BA7293A80F7D60 /* ElevationGraphView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87DF3D5C417148200E06E4B9 /* ElevationGraphView.swift */; };
 		A8DAAB9301407FF8D5218E37 /* SpeedTrackerWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 6126F52903E39B1F1F4E8BC6 /* SpeedTrackerWidgetsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		BD3CB81D5F44CDACF4EBDA4E /* TrackingButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85A50210FD604CA18A8E7713 /* TrackingButton.swift */; };
 		C5D9012081957F856C3750BD /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0653815B80965B8209E1631 /* LiveActivityManager.swift */; };
 		CCED06952F2139FB009DC79E /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = CCED06942F2139FB009DC79E /* AppIcon.icon */; };
+		CCED06972F263A1C009DC79E /* DetailStatCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCED06962F263A1C009DC79E /* DetailStatCard.swift */; };
 		D3DC1070E0D515F5AAC159BD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AF0DF5A894364FE1174940DD /* Assets.xcassets */; };
 		D797F8E9C47ED67AC5878D69 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 335473CDFDB1125650240F4A /* ContentView.swift */; };
 /* End PBXBuildFile section */
@@ -78,11 +78,11 @@
 		B9875A0ED6214DA8B6EED93E /* SpeedTrackerWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedTrackerWidgetsBundle.swift; sourceTree = "<group>"; };
 		C98A2DC379F55797692B48AB /* SpeedometerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedometerView.swift; sourceTree = "<group>"; };
 		CCED06942F2139FB009DC79E /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		CCED06962F263A1C009DC79E /* DetailStatCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailStatCard.swift; sourceTree = "<group>"; };
 		D201C7B4E96B8B49003F5051 /* SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
 		DEF583BD3BEF223B6CB15B99 /* SpeedTrackerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedTrackerApp.swift; sourceTree = "<group>"; };
 		DF9C36307E4463A7E5163D8A /* SpeedTrackerWidgetsAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedTrackerWidgetsAttributes.swift; sourceTree = "<group>"; };
 		E3E8EFAC0F277E247F7B6C16 /* SpeedTrackingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedTrackingViewModel.swift; sourceTree = "<group>"; };
-		EA8B7F3F931563DEDAB501EB /* StatsCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsCardView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -169,7 +169,7 @@
 				4C17733C4C7843EED94D6DAE /* SessionHistoryView.swift */,
 				8C65FE4F6EA8D992973E2791 /* SpeedGraphView.swift */,
 				C98A2DC379F55797692B48AB /* SpeedometerView.swift */,
-				EA8B7F3F931563DEDAB501EB /* StatsCardView.swift */,
+				CCED06962F263A1C009DC79E /* DetailStatCard.swift */,
 				85A50210FD604CA18A8E7713 /* TrackingButton.swift */,
 			);
 			path = Views;
@@ -303,11 +303,11 @@
 				49F9E560EB78FA372157F4E5 /* SessionStore.swift in Sources */,
 				4014013B8D2A96B960D34155 /* SpeedGraphView.swift in Sources */,
 				557D5D57C8AAB59D67B19C59 /* SpeedRecord.swift in Sources */,
+				CCED06972F263A1C009DC79E /* DetailStatCard.swift in Sources */,
 				7C5D9C69D93CABBC3509F40A /* SpeedTrackerApp.swift in Sources */,
 				973C6878EE47C4B89D8CF059 /* SpeedTrackerWidgetsAttributes.swift in Sources */,
 				6AA35CA18A08FD8CD90A4804 /* SpeedTrackingViewModel.swift in Sources */,
 				0B60CAAEE1DD09544DFFFF17 /* SpeedometerView.swift in Sources */,
-				9968A4C57A7C0AA96A2795E1 /* StatsCardView.swift in Sources */,
 				BD3CB81D5F44CDACF4EBDA4E /* TrackingButton.swift in Sources */,
 				42C349BFDFF865486523B1BD /* TrackingSession.swift in Sources */,
 			);
@@ -423,6 +423,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				INFOPLIST_FILE = SpeedTracker/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Speed Tracker";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -444,6 +445,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				INFOPLIST_FILE = SpeedTracker/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Speed Tracker";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

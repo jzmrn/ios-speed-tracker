@@ -209,13 +209,15 @@ struct SessionDetailView: View {
                         DetailStatCard(
                             title: "Duration",
                             value: session.formattedDuration,
+                            unit: "Hours",
                             icon: "clock.fill",
                             color: .blue
                         )
                         
                         DetailStatCard(
                             title: "Distance",
-                            value: formatDetailDistance(session.totalDistance(in: speedUnit), unit: speedUnit),
+                            value: String(format: "%.2f", session.totalDistance(in: speedUnit)),
+                            unit: speedUnit == .kmh ? "km" : "mi",
                             icon: "point.topleft.down.to.point.bottomright.curvepath.fill",
                             color: .cyan
                         )
@@ -223,6 +225,7 @@ struct SessionDetailView: View {
                         DetailStatCard(
                             title: "Data Points",
                             value: "\(session.records.count)",
+                            unit: "Entries",
                             icon: "chart.dots.scatter",
                             color: .purple
                         )
@@ -252,21 +255,24 @@ struct SessionDetailView: View {
                             ], spacing: 12) {
                                 DetailStatCard(
                                     title: "Min Speed",
-                                    value: String(format: "%.1f %@", session.minSpeed(in: speedUnit), speedUnit.rawValue),
+                                    value: String(format: "%.1f", session.minSpeed(in: speedUnit)),
+                                    unit: speedUnit.rawValue,
                                     icon: "gauge.with.dots.needle.0percent",
                                     color: .green
                                 )
                                 
                                 DetailStatCard(
                                     title: "Avg Speed",
-                                    value: String(format: "%.1f %@", session.averageSpeed(in: speedUnit), speedUnit.rawValue),
+                                    value: String(format: "%.1f", session.averageSpeed(in: speedUnit)),
+                                    unit: speedUnit.rawValue,
                                     icon: "gauge.medium",
                                     color: .orange
                                 )
                                 
                                 DetailStatCard(
                                     title: "Max Speed",
-                                    value: String(format: "%.1f %@", session.maxSpeed(in: speedUnit), speedUnit.rawValue),
+                                    value: String(format: "%.1f", session.maxSpeed(in: speedUnit)),
+                                    unit: speedUnit.rawValue,
                                     icon: "speedometer",
                                     color: .red
                                 )
@@ -291,14 +297,16 @@ struct SessionDetailView: View {
                             HStack(spacing: 16) {
                                 DetailStatCard(
                                     title: "Elevation Gain",
-                                    value: String(format: "%.0f m", session.elevationGain),
+                                    value: String(format: "%.0f", session.elevationGain),
+                                    unit: "m",
                                     icon: "arrow.up.right",
                                     color: .green
                                 )
                                 
                                 DetailStatCard(
                                     title: "Elevation Loss",
-                                    value: String(format: "%.0f m", session.elevationLoss),
+                                    value: String(format: "%.0f", session.elevationLoss),
+                                    unit: "m",
                                     icon: "arrow.down.right",
                                     color: .pink
                                 )
@@ -320,45 +328,6 @@ struct SessionDetailView: View {
                 }
             }
         }
-    }
-    
-    private func formatDetailDistance(_ distance: Double, unit: SpeedUnit) -> String {
-        switch unit {
-        case .kmh:
-            return String(format: "%.2f km", distance)
-        case .mph:
-            return String(format: "%.2f mi", distance)
-        }
-    }
-}
-
-// MARK: - Detail Stat Card
-struct DetailStatCard: View {
-    let title: String
-    let value: String
-    let icon: String
-    let color: Color
-    
-    var body: some View {
-        VStack(spacing: 12) {
-            Image(systemName: icon)
-                .font(.title2)
-                .foregroundStyle(color)
-            
-            VStack(spacing: 4) {
-                Text(value)
-                    .font(.headline)
-                    .fontWeight(.semibold)
-                
-                Text(title)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-        }
-        .frame(maxWidth: .infinity)
-        .padding()
-        .background(color.opacity(0.1))
-        .cornerRadius(16)
     }
 }
 

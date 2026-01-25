@@ -181,7 +181,7 @@ class SpeedTrackingViewModel: ObservableObject {
             Task {
                 // Run save and minimum delay in parallel, wait for both
                 async let saveTask: () = sessionStore.saveSession(sessionToSave)
-                async let delayTask: () = Task.sleep(seconds: 1)
+                async let delayTask: () = Task.sleep(nanoseconds: 1_000_000_000)
                 
                 _ = await (saveTask, try? delayTask)
                 

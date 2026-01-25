@@ -80,30 +80,39 @@ struct LockScreenView: View {
             // Stats
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
-                    Image(systemName: "arrow.up")
+                    Image(systemName: "speedometer")
                         .font(.caption)
                         .foregroundStyle(.red)
-                    Text("Max: \(context.state.maxSpeedFormatted)")
+                    Text("\(context.state.maxSpeedFormatted)")
                         .font(.subheadline)
                         .fontWeight(.medium)
+                    Text(context.state.speedUnit)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
                 
                 HStack {
-                    Image(systemName: "chart.line.uptrend.xyaxis")
+                    Image(systemName: "gauge.medium")
                         .font(.caption)
                         .foregroundStyle(.orange)
-                    Text("Avg: \(context.state.averageSpeedFormatted)")
+                    Text("\(context.state.averageSpeedFormatted)")
                         .font(.subheadline)
                         .fontWeight(.medium)
+                    Text(context.state.speedUnit)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
                 
                 HStack {
-                    Image(systemName: "arrow.down")
+                    Image(systemName: "gauge.with.dots.needle.0percent")
                         .font(.caption)
                         .foregroundStyle(.green)
-                    Text("Min: \(context.state.minSpeedFormatted)")
+                    Text("\(context.state.minSpeedFormatted)")
                         .font(.subheadline)
                         .fontWeight(.medium)
+                    Text(context.state.speedUnit)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)

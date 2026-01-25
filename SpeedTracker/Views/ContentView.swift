@@ -48,21 +48,27 @@ struct ContentView: View {
                             
                             // Stats Cards
                             HStack(spacing: 12) {
-                                StatsCardView(
-                                    title: "Min",
+                                DetailStatCard(
+                                    title: "Min Speed",
                                     value: viewModel.minSpeedFormatted,
+                                    unit: viewModel.speedUnit.rawValue,
+                                    icon: "gauge.with.dots.needle.0percent",
                                     color: .green
                                 )
                                 
-                                StatsCardView(
-                                    title: "Avg",
+                                DetailStatCard(
+                                    title: "Avg Speed",
                                     value: viewModel.averageSpeedFormatted,
+                                    unit: viewModel.speedUnit.rawValue,
+                                    icon: "gauge.medium",
                                     color: .orange
                                 )
                                 
-                                StatsCardView(
-                                    title: "Max",
+                                DetailStatCard(
+                                    title: "Max Speed",
                                     value: viewModel.maxSpeedFormatted,
+                                    unit: viewModel.speedUnit.rawValue,
+                                    icon: "speedometer",
                                     color: .red
                                 )
                             }
