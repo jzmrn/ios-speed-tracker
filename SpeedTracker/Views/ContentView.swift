@@ -13,76 +13,54 @@ struct ContentView: View {
     
     var body: some View {
         NavigationStack {
-            GeometryReader { geometry in
-                ScrollView {
-                    VStack(spacing: 0) {
-                        // Current Speed Display - centered in available space
-                        SpeedometerView(
-                            speed: viewModel.currentSpeedFormatted,
-                            isTracking: viewModel.isTracking,
-                            sessionDuration: viewModel.sessionDurationFormatted
-                        )
-                        .frame(minHeight: geometry.size.height - 280)
+            Group {
+                if viewModel.hasLocationPermission {
+                    GeometryReader { geometry in
+                        let isLandscape = geometry.size.width > geometry.size.height
                         
-                        // Bottom section
-                        VStack(spacing: 16) {
-                            // Permission Status
-                            if !viewModel.hasLocationPermission {
-                                PermissionView(
-                                    status: viewModel.authorizationStatus,
-                                    requestAction: viewModel.requestPermission
+                        if isLandscape {
+                            // Landscape: side by side
+                            HStack(spacing: 0) {
+                                // Left: Speedometer
+                                SpeedometerView(
+                                    speed: viewModel.currentSpeedFormatted,
+                                    isTracking: viewModel.isTracking,
+                                    sessionDuration: viewModel.sessionDurationFormatted
                                 )
-                                .padding(.horizontal)
-                            }
-                            
-                            // Error Message
-                            if let error = viewModel.errorMessage {
-                                Text(error)
-                                    .font(.caption)
-                                    .foregroundStyle(.red)
-                                    .padding()
-                                    .background(Color.red.opacity(0.1))
-                                    .cornerRadius(8)
-                                    .padding(.horizontal)
-                            }
-                            
-                            // Stats Cards
-                            HStack(spacing: 12) {
-                                DetailStatCard(
-                                    title: "Min Speed",
-                                    value: viewModel.minSpeedFormatted,
-                                    unit: viewModel.speedUnit.rawValue,
-                                    icon: "gauge.with.dots.needle.0percent",
-                                    color: .green
-                                )
+                                .frame(width: geometry.size.width / 2)
                                 
-                                DetailStatCard(
-                                    title: "Avg Speed",
-                                    value: viewModel.averageSpeedFormatted,
-                                    unit: viewModel.speedUnit.rawValue,
-                                    icon: "gauge.medium",
-                                    color: .orange
-                                )
-                                
-                                DetailStatCard(
-                                    title: "Max Speed",
-                                    value: viewModel.maxSpeedFormatted,
-                                    unit: viewModel.speedUnit.rawValue,
-                                    icon: "speedometer",
-                                    color: .red
-                                )
+                                // Right: Stats and Button
+                                VStack {
+                                    Spacer()
+                                    statsAndButtonSection
+                                    Spacer()
+                                }
+                                .frame(width: geometry.size.width / 2)
                             }
-                            .padding(.horizontal)
-                            
-                            // Start/Stop Button
-                            TrackingButton(
-                                isTracking: viewModel.isTracking,
-                                isWaitingForGPS: viewModel.isWaitingForGPS,
-                                isSaving: viewModel.isSaving,
-                                action: viewModel.toggleTracking
-                            )
-                            .padding(.horizontal)
+                        } else {
+                            // Portrait: vertical layout
+                            VStack(spacing: 0) {
+                                Spacer()
+                                SpeedometerView(
+                                    speed: viewModel.currentSpeedFormatted,
+                                    isTracking: viewModel.isTracking,
+                                    sessionDuration: viewModel.sessionDurationFormatted
+                                )
+                                Spacer()
+                                statsAndButtonSection
+                            }
                         }
+                    }
+                } else {
+                    // No permission: show permission request
+                    VStack {
+                        Spacer()
+                        PermissionView(
+                            status: viewModel.authorizationStatus,
+                            requestAction: viewModel.requestPermission
+                        )
+                        .padding(.horizontal)
+                        Spacer()
                     }
                 }
             }
@@ -106,6 +84,59 @@ struct ContentView: View {
             }
         }
     }
+    
+    // MARK: - Stats and Button Section
+    private var statsAndButtonSection: some View {
+        VStack(spacing: 16) {
+            // Error Message
+            if let error = viewModel.errorMessage {
+                Text(error)
+                    .font(.caption)
+                    .foregroundStyle(.red)
+                    .padding()
+                    .background(Color.red.opacity(0.1))
+                    .cornerRadius(8)
+                    .padding(.horizontal)
+            }
+            
+            // Stats Cards
+            HStack(spacing: 12) {
+                DetailStatCard(
+                    title: "Min Speed",
+                    value: viewModel.minSpeedFormatted,
+                    unit: viewModel.speedUnit.rawValue,
+                    icon: "gauge.with.dots.needle.0percent",
+                    color: .green
+                )
+                
+                DetailStatCard(
+                    title: "Avg Speed",
+                    value: viewModel.averageSpeedFormatted,
+                    unit: viewModel.speedUnit.rawValue,
+                    icon: "gauge.medium",
+                    color: .orange
+                )
+                
+                DetailStatCard(
+                    title: "Max Speed",
+                    value: viewModel.maxSpeedFormatted,
+                    unit: viewModel.speedUnit.rawValue,
+                    icon: "speedometer",
+                    color: .red
+                )
+            }
+            .padding(.horizontal)
+            
+            // Start/Stop Button
+            TrackingButton(
+                isTracking: viewModel.isTracking,
+                isWaitingForGPS: viewModel.isWaitingForGPS,
+                isSaving: viewModel.isSaving,
+                action: viewModel.toggleTracking
+            )
+            .padding(.horizontal)
+        }
+    }
 }
 
 // MARK: - Permission View
@@ -122,7 +153,12 @@ struct PermissionView: View {
             Text("Location Permission Required")
                 .font(.headline)
             
-            Text("Speed Tracker needs location access to measure your speed. Current status: \(status)")
+            Text("Speed Tracker needs location access to measure your speed.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+
+            Text("Current status: \(status)")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
