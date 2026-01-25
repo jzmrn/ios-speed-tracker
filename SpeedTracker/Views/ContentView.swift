@@ -72,6 +72,7 @@ struct ContentView: View {
                             TrackingButton(
                                 isTracking: viewModel.isTracking,
                                 isWaitingForGPS: viewModel.isWaitingForGPS,
+                                isSaving: viewModel.isSaving,
                                 action: viewModel.toggleTracking
                             )
                             .padding(.horizontal)

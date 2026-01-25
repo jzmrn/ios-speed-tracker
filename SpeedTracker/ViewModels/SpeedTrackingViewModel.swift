@@ -19,6 +19,7 @@ class SpeedTrackingViewModel: ObservableObject {
     @Published var speedRecords: [SpeedRecord] = []
     @Published var isTracking = false
     @Published var isWaitingForGPS = false
+    @Published var isSaving = false
     @Published var currentSession: TrackingSession?
     @Published var errorMessage: String?
     @Published var speedUnit: SpeedUnit = .kmh
@@ -163,20 +164,47 @@ class SpeedTrackingViewModel: ObservableObject {
         // Clear waiting state
         isWaitingForGPS = false
         
+        // Stop timer
+        stopTimer()
+        
         // End session and save - properly mutate the struct
         if var session = currentSession {
             session.endTime = Date()
             currentSession = session
-            sessionStore.saveSession(session)
+            
+            // Capture the session value for the async task
+            let sessionToSave = session
+            
+            // Show saving state
+            isSaving = true
+            
+            Task {
+                // Run save and minimum delay in parallel, wait for both
+                async let saveTask: () = sessionStore.saveSession(sessionToSave)
+                async let delayTask: () = Task.sleep(seconds: 1)
+                
+                _ = await (saveTask, try? delayTask)
+                
+                // Clear the screen after saving
+                resetState()
+                isSaving = false
+            }
         }
-        
-        // Stop timer
-        stopTimer()
         
         // End Live Activity
         Task {
             await liveActivityManager.endActivity()
         }
+    }
+    
+    private func resetState() {
+        speedRecords = []
+        maxSpeed = 0
+        minSpeed = Double.infinity
+        averageSpeed = 0
+        currentSpeed = 0
+        sessionDuration = 0
+        currentSession = nil
     }
     
     func toggleTracking() {

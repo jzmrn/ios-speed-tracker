@@ -25,7 +25,7 @@ class SessionStore: ObservableObject {
     
     // MARK: - Public Methods
     
-    func saveSession(_ session: TrackingSession) {
+    func saveSession(_ session: TrackingSession) async {
         // Only save completed sessions
         guard session.endTime != nil else { return }
         
@@ -37,22 +37,22 @@ class SessionStore: ObservableObject {
         // Finalize session to calculate and store distance/elevation
         let finalizedSession = session.finalized()
         sessions.insert(finalizedSession, at: 0) // Add new sessions at the beginning
-        persistSessions()
+        await persistSessions()
     }
     
     func deleteSession(at indexSet: IndexSet) {
         sessions.remove(atOffsets: indexSet)
-        persistSessions()
+        Task { await persistSessions() }
     }
     
     func deleteSession(_ session: TrackingSession) {
         sessions.removeAll { $0.id == session.id }
-        persistSessions()
+        Task { await persistSessions() }
     }
     
     func clearAllSessions() {
         sessions.removeAll()
-        persistSessions()
+        Task { await persistSessions() }
     }
     
     // MARK: - Private Methods
@@ -74,7 +74,7 @@ class SessionStore: ObservableObject {
         }
     }
     
-    private func persistSessions() {
+    private func persistSessions() async {
         do {
             let encoder = JSONEncoder()
             encoder.dateEncodingStrategy = .iso8601

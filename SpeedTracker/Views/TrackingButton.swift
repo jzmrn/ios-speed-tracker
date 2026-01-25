@@ -10,10 +10,13 @@ import SwiftUI
 struct TrackingButton: View {
     let isTracking: Bool
     let isWaitingForGPS: Bool
+    let isSaving: Bool
     let action: () -> Void
     
     private var buttonState: ButtonState {
-        if isWaitingForGPS {
+        if isSaving {
+            return .saving
+        } else if isWaitingForGPS {
             return .waiting
         } else if isTracking {
             return .tracking
@@ -23,13 +26,14 @@ struct TrackingButton: View {
     }
     
     private enum ButtonState {
-        case idle, waiting, tracking
+        case idle, waiting, tracking, saving
         
         var icon: String {
             switch self {
             case .idle: return "play.fill"
             case .waiting: return "antenna.radiowaves.left.and.right"
             case .tracking: return "stop.fill"
+            case .saving: return "square.and.arrow.down"
             }
         }
         
@@ -38,13 +42,14 @@ struct TrackingButton: View {
             case .idle: return "Start Tracking"
             case .waiting: return "Waiting for GPS..."
             case .tracking: return "Stop Tracking"
+            case .saving: return "Saving..."
             }
         }
         
         var gradientColors: [Color] {
             switch self {
             case .idle: return [.green, .blue]
-            case .waiting: return [.orange, .yellow]
+            case .waiting, .saving: return [.orange, .yellow]
             case .tracking: return [.red, .red.opacity(0.8)]
             }
         }
@@ -52,7 +57,7 @@ struct TrackingButton: View {
         var shadowColor: Color {
             switch self {
             case .idle: return .blue.opacity(0.4)
-            case .waiting: return .orange.opacity(0.4)
+            case .waiting, .saving: return .orange.opacity(0.4)
             case .tracking: return .red.opacity(0.4)
             }
         }
@@ -61,7 +66,7 @@ struct TrackingButton: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 12) {
-                if isWaitingForGPS {
+                if isWaitingForGPS || isSaving {
                     ProgressView()
                         .progressViewStyle(CircularProgressViewStyle(tint: .white))
                         .scaleEffect(0.9)
@@ -94,15 +99,17 @@ struct TrackingButton: View {
             )
         }
         .buttonStyle(.plain)
+        .disabled(isSaving)
         .animation(.spring(duration: 0.3), value: buttonState.text)
     }
 }
 
 #Preview {
     VStack(spacing: 20) {
-        TrackingButton(isTracking: false, isWaitingForGPS: false) {}
-        TrackingButton(isTracking: false, isWaitingForGPS: true) {}
-        TrackingButton(isTracking: true, isWaitingForGPS: false) {}
+        TrackingButton(isTracking: false, isWaitingForGPS: false, isSaving: false) {}
+        TrackingButton(isTracking: false, isWaitingForGPS: true, isSaving: false) {}
+        TrackingButton(isTracking: true, isWaitingForGPS: false, isSaving: false) {}
+        TrackingButton(isTracking: false, isWaitingForGPS: false, isSaving: true) {}
     }
     .padding()
 }
