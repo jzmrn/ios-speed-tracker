@@ -69,20 +69,27 @@ extension LocationManager: CLLocationManagerDelegate {
         
         currentLocation = location
         
-        // Speed is in meters per second, -1 means invalid
+        // Speed is in meters per second, -1 means invalid (iOS hasn't calculated speed yet)
         var speed = location.speed
+        var hasValidSpeed = speed >= 0
         
         #if targetEnvironment(simulator)
         // Simulate speed in simulator since GPS speed is unavailable
         if speed < 0 {
             speed = Double.random(in: 5...25) // Simulate 18-90 km/h
+            hasValidSpeed = true
         }
         #endif
         
-        speed = max(0, speed)
-        currentSpeed = speed
+        // Update UI with current speed (show 0 if invalid)
+        currentSpeed = hasValidSpeed ? speed : 0
         
-        // Record speed (always record when tracking to capture the session)
+        // Only record data points with valid speed values
+        // iOS needs multiple position updates to calculate speed, so the first
+        // update often has an invalid speed (-1). We skip these to avoid
+        // false "0 speed" data points at the start of tracking.
+        guard hasValidSpeed else { return }
+        
         let record = SpeedRecord(
             timestamp: location.timestamp,
             speedMps: speed,

@@ -29,31 +29,73 @@ struct TrackingSession: Identifiable, Codable {
         self.elevationLossMeters = elevationLossMeters
     }
     
+    /// Returns only records with timestamps within the session's time bounds.
+    /// This filters out stale/cached location data that iOS may provide with timestamps from before tracking started.
+    var validRecords: [SpeedRecord] {
+        records.filter { isRecordWithinBounds($0) }
+    }
+    
     var duration: TimeInterval {
         let end = endTime ?? Date()
         return end.timeIntervalSince(startTime)
     }
     
     var maxSpeed: Double {
-        records.map { $0.speedMps }.max() ?? 0
+        validRecords.map { $0.speedMps }.max() ?? 0
     }
     
     var minSpeed: Double {
-        guard !records.isEmpty else { return 0 }
-        let validSpeeds = records.filter { $0.speedMps >= 0 }
-        return validSpeeds.map { $0.speedMps }.min() ?? 0
+        guard !validRecords.isEmpty else { return 0 }
+        let positiveSpeedRecords = validRecords.filter { $0.speedMps >= 0 }
+        return positiveSpeedRecords.map { $0.speedMps }.min() ?? 0
     }
     
     var averageSpeed: Double {
-        guard !records.isEmpty else { return 0 }
-        let validSpeeds = records.filter { $0.speedMps >= 0 }
-        guard !validSpeeds.isEmpty else { return 0 }
-        let total = validSpeeds.reduce(0) { $0 + $1.speedMps }
-        return total / Double(validSpeeds.count)
+        guard !validRecords.isEmpty else { return 0 }
+        let positiveSpeedRecords = validRecords.filter { $0.speedMps >= 0 }
+        guard !positiveSpeedRecords.isEmpty else { return 0 }
+        let total = positiveSpeedRecords.reduce(0) { $0 + $1.speedMps }
+        return total / Double(positiveSpeedRecords.count)
     }
     
     var isActive: Bool {
         endTime == nil
+    }
+    
+    /// Check if a record's timestamp falls within the session's time bounds
+    /// - Parameter record: The speed record to validate
+    /// - Returns: true if the record's timestamp is within the session's start and end time
+    func isRecordWithinBounds(_ record: SpeedRecord) -> Bool {
+        // Allow a small tolerance (1 second) for timing variations
+        let tolerance: TimeInterval = 1.0
+        let adjustedStartTime = startTime.addingTimeInterval(-tolerance)
+        
+        // Record must be after session start (with tolerance)
+        guard record.timestamp >= adjustedStartTime else {
+            return false
+        }
+        
+        // If session has ended, record must be before or at end time (with tolerance)
+        if let end = endTime {
+            let adjustedEndTime = end.addingTimeInterval(tolerance)
+            guard record.timestamp <= adjustedEndTime else {
+                return false
+            }
+        }
+        
+        return true
+    }
+    
+    /// Add a record to the session if it's within the session's time bounds
+    /// - Parameter record: The speed record to add
+    /// - Returns: true if the record was added, false if it was rejected
+    @discardableResult
+    mutating func addRecordIfValid(_ record: SpeedRecord) -> Bool {
+        guard isRecordWithinBounds(record) else {
+            return false
+        }
+        records.append(record)
+        return true
     }
     
     func maxSpeed(in unit: SpeedUnit) -> Double {
@@ -82,15 +124,15 @@ struct TrackingSession: Identifiable, Codable {
     
     // MARK: - Distance Calculations
     
-    /// Calculate total distance from records
+    /// Calculate total distance from valid records
     func calculateTotalDistance() -> Double {
-        guard records.count >= 2 else { return 0 }
+        guard validRecords.count >= 2 else { return 0 }
         
         var totalDistance: Double = 0
         
-        for i in 1..<records.count {
-            let prevRecord = records[i - 1]
-            let currentRecord = records[i]
+        for i in 1..<validRecords.count {
+            let prevRecord = validRecords[i - 1]
+            let currentRecord = validRecords[i]
             
             let prevLocation = CLLocation(latitude: prevRecord.latitude, longitude: prevRecord.longitude)
             let currentLocation = CLLocation(latitude: currentRecord.latitude, longitude: currentRecord.longitude)
@@ -132,19 +174,19 @@ struct TrackingSession: Identifiable, Codable {
     
     // MARK: - Elevation Calculations
     
-    /// Calculate elevation gain and loss from records
+    /// Calculate elevation gain and loss from valid records
     func calculateElevation() -> (gain: Double, loss: Double) {
-        guard records.count >= 2 else { return (0, 0) }
+        guard validRecords.count >= 2 else { return (0, 0) }
         
         var gain: Double = 0
         var loss: Double = 0
         
         // Use a threshold to filter out GPS noise (typically 3-5 meters)
         let elevationThreshold: Double = 3.0
-        var lastSignificantAltitude = records[0].altitude
+        var lastSignificantAltitude = validRecords[0].altitude
         
-        for i in 1..<records.count {
-            let currentAltitude = records[i].altitude
+        for i in 1..<validRecords.count {
+            let currentAltitude = validRecords[i].altitude
             let difference = currentAltitude - lastSignificantAltitude
             
             if abs(difference) >= elevationThreshold {
@@ -182,7 +224,7 @@ struct TrackingSession: Identifiable, Codable {
             id: id,
             startTime: startTime,
             endTime: endTime,
-            records: records,
+            records: validRecords,
             totalDistanceMeters: calculateTotalDistance(),
             elevationGainMeters: elevation.gain,
             elevationLossMeters: elevation.loss

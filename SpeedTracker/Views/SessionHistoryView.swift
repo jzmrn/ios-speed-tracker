@@ -230,7 +230,7 @@ struct SessionDetailView: View {
                     .padding(.horizontal)
                     
                     // MARK: - Speed Section
-                    if !session.records.isEmpty {
+                    if !session.validRecords.isEmpty {
                         VStack(alignment: .leading, spacing: 16) {
                             Text("Speed")
                                 .font(.title3)
@@ -239,7 +239,7 @@ struct SessionDetailView: View {
                             
                             // Speed Graph
                             SpeedGraphView(
-                                records: session.records,
+                                records: session.validRecords,
                                 unit: speedUnit
                             )
                             .padding(.horizontal)
@@ -276,7 +276,7 @@ struct SessionDetailView: View {
                     }
                     
                     // MARK: - Elevation Section
-                    if !session.records.isEmpty {
+                    if !session.validRecords.isEmpty {
                         VStack(alignment: .leading, spacing: 16) {
                             Text("Elevation")
                                 .font(.title3)
@@ -284,7 +284,7 @@ struct SessionDetailView: View {
                                 .padding(.horizontal)
                             
                             // Elevation Graph
-                            ElevationGraphView(records: session.records)
+                            ElevationGraphView(records: session.validRecords)
                                 .padding(.horizontal)
                             
                             // Elevation Stats

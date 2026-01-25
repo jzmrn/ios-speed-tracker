@@ -18,6 +18,7 @@ class SpeedTrackingViewModel: ObservableObject {
     @Published var averageSpeed: Double = 0
     @Published var speedRecords: [SpeedRecord] = []
     @Published var isTracking = false
+    @Published var isWaitingForGPS = false
     @Published var currentSession: TrackingSession?
     @Published var errorMessage: String?
     @Published var speedUnit: SpeedUnit = .kmh
@@ -138,16 +139,14 @@ class SpeedTrackingViewModel: ObservableObject {
         currentSpeed = 0
         sessionDuration = 0
         
-        // Create new session
-        currentSession = TrackingSession(startTime: Date())
+        // Enter waiting state - session will start when first valid data arrives
+        isWaitingForGPS = true
+        currentSession = nil
         
         // Start location updates
         locationManager.startTracking()
         
-        // Start timer for duration
-        startTimer()
-        
-        // Start Live Activity
+        // Start Live Activity with waiting state
         liveActivityManager.startActivity(
             speed: 0,
             maxSpeed: 0,
@@ -160,6 +159,9 @@ class SpeedTrackingViewModel: ObservableObject {
     func stopTracking() {
         // Stop location updates
         locationManager.stopTracking()
+        
+        // Clear waiting state
+        isWaitingForGPS = false
         
         // End session and save - properly mutate the struct
         if var session = currentSession {
@@ -203,13 +205,29 @@ class SpeedTrackingViewModel: ObservableObject {
     
     // MARK: - Private Methods
     private func handleSpeedRecord(_ record: SpeedRecord) {
+        // If we're waiting for GPS, this is the first valid data point
+        // Initialize the session now with the record's timestamp as start time
+        if isWaitingForGPS {
+            isWaitingForGPS = false
+            currentSession = TrackingSession(startTime: record.timestamp)
+            startTimer()
+        }
+        
+        // Validate that the record's timestamp is within the session's time bounds
+        // iOS can provide cached location data with timestamps from before tracking started
+        guard var session = currentSession else { return }
+        
+        guard session.isRecordWithinBounds(record) else {
+            // Reject records with timestamps outside the session bounds
+            print("Rejected record with timestamp \(record.timestamp) - outside session bounds (started: \(session.startTime))")
+            return
+        }
+        
         speedRecords.append(record)
         
-        // Properly mutate the struct by reassigning
-        if var session = currentSession {
-            session.records.append(record)
-            currentSession = session
-        }
+        // Add the record to the session
+        session.records.append(record)
+        currentSession = session
         
         // Update max speed
         if record.speedMps > maxSpeed {
