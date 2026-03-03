@@ -22,6 +22,21 @@ schemes:
       config: Debug
     archive:
       config: Release
+  
+  SpeedTracker-NoCarPlay:
+    build:
+      targets:
+        SpeedTracker-NoCarPlay: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
 
 settings:
   base:
@@ -38,6 +53,9 @@ targets:
       - path: SpeedTracker
         excludes:
           - "**/.DS_Store"
+      - path: CarPlay
+        excludes:
+          - "**/.DS_Store"
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.speedtracker.app
@@ -47,6 +65,7 @@ targets:
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         TARGETED_DEVICE_FAMILY: "1,2"
         SUPPORTS_LIVE_ACTIVITIES: "YES"
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) CARPLAY_ENABLED"
     entitlements:
       path: SpeedTracker/SpeedTracker.entitlements
       properties:
@@ -54,6 +73,54 @@ targets:
           - group.com.speedtracker.app
     info:
       path: SpeedTracker/Info.plist
+      properties:
+        UIBackgroundModes:
+          - location
+        NSLocationWhenInUseUsageDescription: "Speed Tracker needs location access to measure your current speed using GPS."
+        NSLocationAlwaysAndWhenInUseUsageDescription: "Speed Tracker needs background location access to continue measuring your speed when the app is minimized and to update the Live Activity."
+        NSSupportsLiveActivities: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UILaunchScreen:
+          UIColorName: AccentColor
+          UIImageName: ""
+    dependencies:
+      - target: SpeedTrackerWidgetsExtension
+
+  SpeedTracker-NoCarPlay:
+    type: application
+    platform: iOS
+    sources:
+      - path: SpeedTracker
+        excludes:
+          - "**/.DS_Store"
+      - path: CarPlay
+        excludes:
+          - "**/.DS_Store"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.speedtracker.app
+        PRODUCT_NAME: SpeedTracker
+        INFOPLIST_FILE: SpeedTracker/Info-NoCarPlay.plist
+        CODE_SIGN_STYLE: Automatic
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_LIVE_ACTIVITIES: "YES"
+    entitlements:
+      path: SpeedTracker/SpeedTracker-NoCarPlay.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.speedtracker.app
+    info:
+      path: SpeedTracker/Info-NoCarPlay.plist
       properties:
         UIBackgroundModes:
           - location

@@ -9,7 +9,7 @@ import SwiftUI
 import Charts
 
 struct ContentView: View {
-    @StateObject private var viewModel = SpeedTrackingViewModel()
+    @StateObject private var viewModel = SpeedTrackingViewModel.shared
     
     var body: some View {
         NavigationStack {

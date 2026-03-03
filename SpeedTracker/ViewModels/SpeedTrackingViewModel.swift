@@ -11,6 +11,9 @@ import SwiftUI
 
 @MainActor
 class SpeedTrackingViewModel: ObservableObject {
+    // MARK: - Shared Instance
+    static let shared = SpeedTrackingViewModel()
+    
     // MARK: - Published Properties
     @Published var currentSpeed: Double = 0
     @Published var maxSpeed: Double = 0

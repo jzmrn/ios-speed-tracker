@@ -15,3 +15,7 @@ struct SpeedTrackerApp: App {
         }
     }
 }
+
+class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+    var window: UIWindow?
+}

@@ -7,29 +7,60 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		04C7ABE3757F82BC12B05CC9 /* DetailStatCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 701A6FE57E4EDA18CA4FD000 /* DetailStatCard.swift */; };
+		06C14C376B0437B181D57040 /* RouteMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CF29623435C5C3856CE26EA /* RouteMapView.swift */; };
+		079C2BC32323799C733F5E63 /* Info-NoCarPlay.plist in Resources */ = {isa = PBXBuildFile; fileRef = 752B378F8374511DE22E3921 /* Info-NoCarPlay.plist */; };
+		09184AB57D124C704A08CE6F /* RouteMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CF29623435C5C3856CE26EA /* RouteMapView.swift */; };
 		0B60CAAEE1DD09544DFFFF17 /* SpeedometerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C98A2DC379F55797692B48AB /* SpeedometerView.swift */; };
+		13D3577BEF1F6C77654B1189 /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D201C7B4E96B8B49003F5051 /* SessionStore.swift */; };
+		1D6D0E22CFA6080C1D6F8BFD /* CarPlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86997C1A1FA1BE97177DCB78 /* CarPlayView.swift */; };
+		22F85562CE4808466284A0FC /* SpeedGraphView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C65FE4F6EA8D992973E2791 /* SpeedGraphView.swift */; };
 		234F42F345F71337063D911A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9CAB04BF2D2FEE5053C306D5 /* Assets.xcassets */; };
 		279BB85DB84A6020E0FF2983 /* SessionHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C17733C4C7843EED94D6DAE /* SessionHistoryView.swift */; };
+		27D94ACE36728583B409CBB8 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75010A62D502ED6FBEB3050D /* LocationManager.swift */; };
+		28E0BF007EA0B0AFB05FE040 /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0653815B80965B8209E1631 /* LiveActivityManager.swift */; };
+		380ADC09CEB674662A2E66C4 /* SpeedRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0759CD48994EBFC2939C8313 /* SpeedRecord.swift */; };
+		388E8870F6B4CDD7E4131794 /* speedometer.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CFF04480DD2B7984A5D4A12 /* speedometer.png */; };
 		3AAA250AEA84B5A3A50EFFFD /* SpeedTrackerWidgetsLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BE64247B71904888215681E /* SpeedTrackerWidgetsLiveActivity.swift */; };
 		4014013B8D2A96B960D34155 /* SpeedGraphView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C65FE4F6EA8D992973E2791 /* SpeedGraphView.swift */; };
 		42C349BFDFF865486523B1BD /* TrackingSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93AA14D32E7F66E92C8E58EC /* TrackingSession.swift */; };
 		49F9E560EB78FA372157F4E5 /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D201C7B4E96B8B49003F5051 /* SessionStore.swift */; };
 		4A8BD07CB2CCC632DBA5CB63 /* SpeedTrackerWidgetsAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF9C36307E4463A7E5163D8A /* SpeedTrackerWidgetsAttributes.swift */; };
+		4C32055A1B88A58BC24C1E03 /* CarPlayViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A82431943D3653025405ABE /* CarPlayViewModel.swift */; };
+		4F1722153568C940AE7EEA59 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9CAB04BF2D2FEE5053C306D5 /* Assets.xcassets */; };
 		557D5D57C8AAB59D67B19C59 /* SpeedRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0759CD48994EBFC2939C8313 /* SpeedRecord.swift */; };
+		5F101A98BF49D0D65D544865 /* icon.json in Resources */ = {isa = PBXBuildFile; fileRef = 1B36286295C7D53ED3A37DB6 /* icon.json */; };
 		6AA35CA18A08FD8CD90A4804 /* SpeedTrackingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3E8EFAC0F277E247F7B6C16 /* SpeedTrackingViewModel.swift */; };
 		707B32DC6C987A053CFFE175 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75010A62D502ED6FBEB3050D /* LocationManager.swift */; };
+		73BFC4821A3C480FD64DC3BC /* TrackingSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93AA14D32E7F66E92C8E58EC /* TrackingSession.swift */; };
 		7AA97FB046DEA5B1F2131B67 /* SpeedTrackerWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9875A0ED6214DA8B6EED93E /* SpeedTrackerWidgetsBundle.swift */; };
 		7C5D9C69D93CABBC3509F40A /* SpeedTrackerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF583BD3BEF223B6CB15B99 /* SpeedTrackerApp.swift */; };
+		9481C61DFC5A42D257508253 /* TrackingButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85A50210FD604CA18A8E7713 /* TrackingButton.swift */; };
 		973C6878EE47C4B89D8CF059 /* SpeedTrackerWidgetsAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BEC97BD69DF88CEF8A0C94C /* SpeedTrackerWidgetsAttributes.swift */; };
+		9A111BCDABAB22BE6D0425DB /* SpeedTrackerWidgetsAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BEC97BD69DF88CEF8A0C94C /* SpeedTrackerWidgetsAttributes.swift */; };
+		9A6CFC6B166E25BC501A408E /* ElevationGraphView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87DF3D5C417148200E06E4B9 /* ElevationGraphView.swift */; };
 		A1625066D5BA7293A80F7D60 /* ElevationGraphView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87DF3D5C417148200E06E4B9 /* ElevationGraphView.swift */; };
 		A8DAAB9301407FF8D5218E37 /* SpeedTrackerWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 6126F52903E39B1F1F4E8BC6 /* SpeedTrackerWidgetsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		AAAF2AC1678A7EC91C5035E0 /* SpeedTrackingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3E8EFAC0F277E247F7B6C16 /* SpeedTrackingViewModel.swift */; };
+		BCC07E2DE32EE0A4A0C6FB67 /* Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 51939730156CECC3B26452DC /* Info.plist */; };
 		BD3CB81D5F44CDACF4EBDA4E /* TrackingButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85A50210FD604CA18A8E7713 /* TrackingButton.swift */; };
+		BD86C5ABC4E0983C1C468C89 /* SpeedTrackerWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 6126F52903E39B1F1F4E8BC6 /* SpeedTrackerWidgetsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		BEE5F693D65AF88A68B35F0E /* SessionHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C17733C4C7843EED94D6DAE /* SessionHistoryView.swift */; };
+		C1C83F2478B8B7CC44319CD6 /* icon.json in Resources */ = {isa = PBXBuildFile; fileRef = 1B36286295C7D53ED3A37DB6 /* icon.json */; };
 		C5D9012081957F856C3750BD /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0653815B80965B8209E1631 /* LiveActivityManager.swift */; };
-		CCED06952F2139FB009DC79E /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = CCED06942F2139FB009DC79E /* AppIcon.icon */; };
-		CCED06972F263A1C009DC79E /* DetailStatCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCED06962F263A1C009DC79E /* DetailStatCard.swift */; };
-		CCED06992F26A41A009DC79E /* RouteMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCED06982F26A41A009DC79E /* RouteMapView.swift */; };
+		C7492FF7C6B9F2B2EE72C6A6 /* speedometer.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CFF04480DD2B7984A5D4A12 /* speedometer.png */; };
+		C8BD3373C648B5DFF0F38CB8 /* SpeedTrackerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF583BD3BEF223B6CB15B99 /* SpeedTrackerApp.swift */; };
+		CA96873CD2E35192229E4B99 /* SpeedometerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C98A2DC379F55797692B48AB /* SpeedometerView.swift */; };
+		CCA15C4C2F2BB6D600EC1BD2 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = CCA15C4B2F2BB6D600EC1BD2 /* AppIcon.icon */; };
+		CCA15C4D2F2BB6D600EC1BD2 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = CCA15C4B2F2BB6D600EC1BD2 /* AppIcon.icon */; };
+		D10364E6BA176C656032E2A0 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 335473CDFDB1125650240F4A /* ContentView.swift */; };
 		D3DC1070E0D515F5AAC159BD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AF0DF5A894364FE1174940DD /* Assets.xcassets */; };
 		D797F8E9C47ED67AC5878D69 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 335473CDFDB1125650240F4A /* ContentView.swift */; };
+		DE41CB81330116C0AC3F7A66 /* CarPlayViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A82431943D3653025405ABE /* CarPlayViewModel.swift */; };
+		E4EA70FF0F7C8A42A87A0F5A /* CarPlaySceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E1D0675EE99EB0AFAA25A15 /* CarPlaySceneDelegate.swift */; };
+		EC0BDC2F05000F0ECA1FACA5 /* CarPlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86997C1A1FA1BE97177DCB78 /* CarPlayView.swift */; };
+		ED360E1EC4579AEBFCD0CC72 /* DetailStatCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 701A6FE57E4EDA18CA4FD000 /* DetailStatCard.swift */; };
+		F4A04E17A3D15B63B16C4D1C /* CarPlaySceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E1D0675EE99EB0AFAA25A15 /* CarPlaySceneDelegate.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -40,9 +71,27 @@
 			remoteGlobalIDString = 83587C117F93218EE9CF18A5;
 			remoteInfo = SpeedTrackerWidgetsExtension;
 		};
+		7617AF29EEF7CE02F7DB6102 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29CEFABB412CB8C12EE2B6B0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 83587C117F93218EE9CF18A5;
+			remoteInfo = SpeedTrackerWidgetsExtension;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
+		76E68D3B63295D13F6714894 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				BD86C5ABC4E0983C1C468C89 /* SpeedTrackerWidgetsExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		CF67F962E431CE4FB66A789A /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -58,17 +107,26 @@
 
 /* Begin PBXFileReference section */
 		030E8A8D1DCCDBFF29C7866C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		03FA9F8FE8B976AA8CCC1B31 /* SpeedTracker-NoCarPlay.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "SpeedTracker-NoCarPlay.entitlements"; sourceTree = "<group>"; };
 		0759CD48994EBFC2939C8313 /* SpeedRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedRecord.swift; sourceTree = "<group>"; };
 		0BE64247B71904888215681E /* SpeedTrackerWidgetsLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedTrackerWidgetsLiveActivity.swift; sourceTree = "<group>"; };
+		0E1D0675EE99EB0AFAA25A15 /* CarPlaySceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarPlaySceneDelegate.swift; sourceTree = "<group>"; };
+		1B36286295C7D53ED3A37DB6 /* icon.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = icon.json; sourceTree = "<group>"; };
 		30413DB8C29FA80D0EB2944B /* SpeedTracker.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SpeedTracker.entitlements; sourceTree = "<group>"; };
 		335473CDFDB1125650240F4A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		3CF29623435C5C3856CE26EA /* RouteMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteMapView.swift; sourceTree = "<group>"; };
 		4C17733C4C7843EED94D6DAE /* SessionHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionHistoryView.swift; sourceTree = "<group>"; };
 		51939730156CECC3B26452DC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		5A82431943D3653025405ABE /* CarPlayViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarPlayViewModel.swift; sourceTree = "<group>"; };
+		5CFF04480DD2B7984A5D4A12 /* speedometer.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = speedometer.png; sourceTree = "<group>"; };
 		6126F52903E39B1F1F4E8BC6 /* SpeedTrackerWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SpeedTrackerWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		701A6FE57E4EDA18CA4FD000 /* DetailStatCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailStatCard.swift; sourceTree = "<group>"; };
 		70ABE314E950CBAA28D6A2B6 /* SpeedTrackerWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SpeedTrackerWidgets.entitlements; sourceTree = "<group>"; };
 		75010A62D502ED6FBEB3050D /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
+		752B378F8374511DE22E3921 /* Info-NoCarPlay.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "Info-NoCarPlay.plist"; sourceTree = "<group>"; };
 		8093398FCFA9F07C88386CB0 /* SpeedTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SpeedTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		85A50210FD604CA18A8E7713 /* TrackingButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackingButton.swift; sourceTree = "<group>"; };
+		86997C1A1FA1BE97177DCB78 /* CarPlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarPlayView.swift; sourceTree = "<group>"; };
 		87DF3D5C417148200E06E4B9 /* ElevationGraphView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElevationGraphView.swift; sourceTree = "<group>"; };
 		8BEC97BD69DF88CEF8A0C94C /* SpeedTrackerWidgetsAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedTrackerWidgetsAttributes.swift; sourceTree = "<group>"; };
 		8C65FE4F6EA8D992973E2791 /* SpeedGraphView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedGraphView.swift; sourceTree = "<group>"; };
@@ -77,10 +135,9 @@
 		AF0DF5A894364FE1174940DD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B0653815B80965B8209E1631 /* LiveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityManager.swift; sourceTree = "<group>"; };
 		B9875A0ED6214DA8B6EED93E /* SpeedTrackerWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedTrackerWidgetsBundle.swift; sourceTree = "<group>"; };
+		C62ECB9151C45F240CC245E2 /* SpeedTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SpeedTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C98A2DC379F55797692B48AB /* SpeedometerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedometerView.swift; sourceTree = "<group>"; };
-		CCED06942F2139FB009DC79E /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
-		CCED06962F263A1C009DC79E /* DetailStatCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailStatCard.swift; sourceTree = "<group>"; };
-		CCED06982F26A41A009DC79E /* RouteMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteMapView.swift; sourceTree = "<group>"; };
+		CCA15C4B2F2BB6D600EC1BD2 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; name = AppIcon.icon; path = SpeedTracker/AppIcon.icon; sourceTree = "<group>"; };
 		D201C7B4E96B8B49003F5051 /* SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
 		DEF583BD3BEF223B6CB15B99 /* SpeedTrackerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedTrackerApp.swift; sourceTree = "<group>"; };
 		DF9C36307E4463A7E5163D8A /* SpeedTrackerWidgetsAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedTrackerWidgetsAttributes.swift; sourceTree = "<group>"; };
@@ -88,13 +145,34 @@
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		08FBC9E177F2DEAAF34B29C6 /* CarPlay */ = {
+			isa = PBXGroup;
+			children = (
+				0E1D0675EE99EB0AFAA25A15 /* CarPlaySceneDelegate.swift */,
+				86997C1A1FA1BE97177DCB78 /* CarPlayView.swift */,
+				5A82431943D3653025405ABE /* CarPlayViewModel.swift */,
+			);
+			path = CarPlay;
+			sourceTree = "<group>";
+		};
 		0DC9689EF5F4A5DD9922D95A = {
 			isa = PBXGroup;
 			children = (
+				CCA15C4B2F2BB6D600EC1BD2 /* AppIcon.icon */,
+				08FBC9E177F2DEAAF34B29C6 /* CarPlay */,
 				6E034C64F78CD15290778E1A /* SpeedTracker */,
 				24B35B461E3A6FD0535FB6C1 /* SpeedTrackerWidgets */,
 				6EFE4DD5EB62C1C1995EC48F /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		1243E9524A87525D984B62B4 /* AppIcon.icon */ = {
+			isa = PBXGroup;
+			children = (
+				1B36286295C7D53ED3A37DB6 /* icon.json */,
+				6F93C32091D8C8A99B918B89 /* Assets */,
+			);
+			path = AppIcon.icon;
 			sourceTree = "<group>";
 		};
 		24B35B461E3A6FD0535FB6C1 /* SpeedTrackerWidgets */ = {
@@ -114,10 +192,12 @@
 			isa = PBXGroup;
 			children = (
 				9CAB04BF2D2FEE5053C306D5 /* Assets.xcassets */,
-				CCED06942F2139FB009DC79E /* AppIcon.icon */,
+				752B378F8374511DE22E3921 /* Info-NoCarPlay.plist */,
 				51939730156CECC3B26452DC /* Info.plist */,
+				03FA9F8FE8B976AA8CCC1B31 /* SpeedTracker-NoCarPlay.entitlements */,
 				30413DB8C29FA80D0EB2944B /* SpeedTracker.entitlements */,
 				982847DDC58E2EF650382294 /* App */,
+				1243E9524A87525D984B62B4 /* AppIcon.icon */,
 				7A8CFB3CD8EA78CA48D470DD /* Models */,
 				B68A0DDE3C0D7A89E90D05E8 /* Services */,
 				DD90E3E4F6849D36AF147EDC /* ViewModels */,
@@ -129,10 +209,19 @@
 		6EFE4DD5EB62C1C1995EC48F /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				C62ECB9151C45F240CC245E2 /* SpeedTracker.app */,
 				8093398FCFA9F07C88386CB0 /* SpeedTracker.app */,
 				6126F52903E39B1F1F4E8BC6 /* SpeedTrackerWidgetsExtension.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		6F93C32091D8C8A99B918B89 /* Assets */ = {
+			isa = PBXGroup;
+			children = (
+				5CFF04480DD2B7984A5D4A12 /* speedometer.png */,
+			);
+			path = Assets;
 			sourceTree = "<group>";
 		};
 		7A8CFB3CD8EA78CA48D470DD /* Models */ = {
@@ -166,13 +255,13 @@
 		D9E8182DE55E291D07D10BD0 /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				CCED06982F26A41A009DC79E /* RouteMapView.swift */,
 				335473CDFDB1125650240F4A /* ContentView.swift */,
+				701A6FE57E4EDA18CA4FD000 /* DetailStatCard.swift */,
 				87DF3D5C417148200E06E4B9 /* ElevationGraphView.swift */,
+				3CF29623435C5C3856CE26EA /* RouteMapView.swift */,
 				4C17733C4C7843EED94D6DAE /* SessionHistoryView.swift */,
 				8C65FE4F6EA8D992973E2791 /* SpeedGraphView.swift */,
 				C98A2DC379F55797692B48AB /* SpeedometerView.swift */,
-				CCED06962F263A1C009DC79E /* DetailStatCard.swift */,
 				85A50210FD604CA18A8E7713 /* TrackingButton.swift */,
 			);
 			path = Views;
@@ -227,6 +316,26 @@
 			productReference = 6126F52903E39B1F1F4E8BC6 /* SpeedTrackerWidgetsExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		BE030188C3B02116BC672648 /* SpeedTracker-NoCarPlay */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A9E86EC34D0F67A880A7A022 /* Build configuration list for PBXNativeTarget "SpeedTracker-NoCarPlay" */;
+			buildPhases = (
+				A000644F46FFCAFD57A01230 /* Sources */,
+				379121B3C1480088D8F3C9EA /* Resources */,
+				76E68D3B63295D13F6714894 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				29D875519B40D3A6D4083E36 /* PBXTargetDependency */,
+			);
+			name = "SpeedTracker-NoCarPlay";
+			packageProductDependencies = (
+			);
+			productName = "SpeedTracker-NoCarPlay";
+			productReference = C62ECB9151C45F240CC245E2 /* SpeedTracker.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -240,6 +349,9 @@
 						ProvisioningStyle = Automatic;
 					};
 					83587C117F93218EE9CF18A5 = {
+						ProvisioningStyle = Automatic;
+					};
+					BE030188C3B02116BC672648 = {
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -258,6 +370,7 @@
 			projectRoot = "";
 			targets = (
 				11A96172A9EA875B33810C27 /* SpeedTracker */,
+				BE030188C3B02116BC672648 /* SpeedTracker-NoCarPlay */,
 				83587C117F93218EE9CF18A5 /* SpeedTrackerWidgetsExtension */,
 			);
 		};
@@ -277,7 +390,22 @@
 			buildActionMask = 2147483647;
 			files = (
 				234F42F345F71337063D911A /* Assets.xcassets in Resources */,
-				CCED06952F2139FB009DC79E /* AppIcon.icon in Resources */,
+				079C2BC32323799C733F5E63 /* Info-NoCarPlay.plist in Resources */,
+				C1C83F2478B8B7CC44319CD6 /* icon.json in Resources */,
+				388E8870F6B4CDD7E4131794 /* speedometer.png in Resources */,
+				CCA15C4D2F2BB6D600EC1BD2 /* AppIcon.icon in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		379121B3C1480088D8F3C9EA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4F1722153568C940AE7EEA59 /* Assets.xcassets in Resources */,
+				BCC07E2DE32EE0A4A0C6FB67 /* Info.plist in Resources */,
+				5F101A98BF49D0D65D544865 /* icon.json in Resources */,
+				C7492FF7C6B9F2B2EE72C6A6 /* speedometer.png in Resources */,
+				CCA15C4C2F2BB6D600EC1BD2 /* AppIcon.icon in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -298,16 +426,19 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F4A04E17A3D15B63B16C4D1C /* CarPlaySceneDelegate.swift in Sources */,
+				EC0BDC2F05000F0ECA1FACA5 /* CarPlayView.swift in Sources */,
+				4C32055A1B88A58BC24C1E03 /* CarPlayViewModel.swift in Sources */,
 				D797F8E9C47ED67AC5878D69 /* ContentView.swift in Sources */,
+				04C7ABE3757F82BC12B05CC9 /* DetailStatCard.swift in Sources */,
 				A1625066D5BA7293A80F7D60 /* ElevationGraphView.swift in Sources */,
 				C5D9012081957F856C3750BD /* LiveActivityManager.swift in Sources */,
 				707B32DC6C987A053CFFE175 /* LocationManager.swift in Sources */,
+				09184AB57D124C704A08CE6F /* RouteMapView.swift in Sources */,
 				279BB85DB84A6020E0FF2983 /* SessionHistoryView.swift in Sources */,
-				CCED06992F26A41A009DC79E /* RouteMapView.swift in Sources */,
 				49F9E560EB78FA372157F4E5 /* SessionStore.swift in Sources */,
 				4014013B8D2A96B960D34155 /* SpeedGraphView.swift in Sources */,
 				557D5D57C8AAB59D67B19C59 /* SpeedRecord.swift in Sources */,
-				CCED06972F263A1C009DC79E /* DetailStatCard.swift in Sources */,
 				7C5D9C69D93CABBC3509F40A /* SpeedTrackerApp.swift in Sources */,
 				973C6878EE47C4B89D8CF059 /* SpeedTrackerWidgetsAttributes.swift in Sources */,
 				6AA35CA18A08FD8CD90A4804 /* SpeedTrackingViewModel.swift in Sources */,
@@ -317,9 +448,40 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A000644F46FFCAFD57A01230 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E4EA70FF0F7C8A42A87A0F5A /* CarPlaySceneDelegate.swift in Sources */,
+				1D6D0E22CFA6080C1D6F8BFD /* CarPlayView.swift in Sources */,
+				DE41CB81330116C0AC3F7A66 /* CarPlayViewModel.swift in Sources */,
+				D10364E6BA176C656032E2A0 /* ContentView.swift in Sources */,
+				ED360E1EC4579AEBFCD0CC72 /* DetailStatCard.swift in Sources */,
+				9A6CFC6B166E25BC501A408E /* ElevationGraphView.swift in Sources */,
+				28E0BF007EA0B0AFB05FE040 /* LiveActivityManager.swift in Sources */,
+				27D94ACE36728583B409CBB8 /* LocationManager.swift in Sources */,
+				06C14C376B0437B181D57040 /* RouteMapView.swift in Sources */,
+				BEE5F693D65AF88A68B35F0E /* SessionHistoryView.swift in Sources */,
+				13D3577BEF1F6C77654B1189 /* SessionStore.swift in Sources */,
+				22F85562CE4808466284A0FC /* SpeedGraphView.swift in Sources */,
+				380ADC09CEB674662A2E66C4 /* SpeedRecord.swift in Sources */,
+				C8BD3373C648B5DFF0F38CB8 /* SpeedTrackerApp.swift in Sources */,
+				9A111BCDABAB22BE6D0425DB /* SpeedTrackerWidgetsAttributes.swift in Sources */,
+				AAAF2AC1678A7EC91C5035E0 /* SpeedTrackingViewModel.swift in Sources */,
+				CA96873CD2E35192229E4B99 /* SpeedometerView.swift in Sources */,
+				9481C61DFC5A42D257508253 /* TrackingButton.swift in Sources */,
+				73BFC4821A3C480FD64DC3BC /* TrackingSession.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		29D875519B40D3A6D4083E36 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 83587C117F93218EE9CF18A5 /* SpeedTrackerWidgetsExtension */;
+			targetProxy = 7617AF29EEF7CE02F7DB6102 /* PBXContainerItemProxy */;
+		};
 		7799A8F8B111B1B930B524A3 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 83587C117F93218EE9CF18A5 /* SpeedTrackerWidgetsExtension */;
@@ -417,19 +579,57 @@
 			};
 			name = Debug;
 		};
+		4043AD77E2A2EA0954693050 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "SpeedTracker/SpeedTracker-NoCarPlay.entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = "SpeedTracker/Info-NoCarPlay.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.jzmrn.speedtracker.no-carplay.app";
+				PRODUCT_NAME = SpeedTracker;
+				SDKROOT = iphoneos;
+				SUPPORTS_LIVE_ACTIVITIES = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		4FB638561FC764851E42E397 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "SpeedTracker/SpeedTracker-NoCarPlay.entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = "SpeedTracker/Info-NoCarPlay.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.jzmrn.speedtracker.no-carplay.app";
+				PRODUCT_NAME = SpeedTracker;
+				SDKROOT = iphoneos;
+				SUPPORTS_LIVE_ACTIVITIES = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		8F97D8DA157C4A5F83CEF461 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_ENTITLEMENTS = SpeedTracker/SpeedTracker.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				INFOPLIST_FILE = SpeedTracker/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Speed Tracker";
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -437,6 +637,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.jzmrn.speedtracker.app;
 				SDKROOT = iphoneos;
 				SUPPORTS_LIVE_ACTIVITIES = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) CARPLAY_ENABLED";
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -446,14 +647,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_ENTITLEMENTS = SpeedTracker/SpeedTracker.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				INFOPLIST_FILE = SpeedTracker/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Speed Tracker";
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -461,6 +658,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.jzmrn.speedtracker.app;
 				SDKROOT = iphoneos;
 				SUPPORTS_LIVE_ACTIVITIES = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) CARPLAY_ENABLED";
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -564,6 +762,15 @@
 			buildConfigurations = (
 				B174BFA518233FF97615CBD0 /* Debug */,
 				8F97D8DA157C4A5F83CEF461 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A9E86EC34D0F67A880A7A022 /* Build configuration list for PBXNativeTarget "SpeedTracker-NoCarPlay" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4043AD77E2A2EA0954693050 /* Debug */,
+				4FB638561FC764851E42E397 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
